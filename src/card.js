@@ -3,16 +3,19 @@ function escape(s) {
   return s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 }
 
-export function card(result, afterlife = false, open = false) {
+export function card(result, artwork) {
+  const afterlife = artwork === 'real'
+  const open = artwork === 'open'
+  const press = artwork === 'press'
   const volume = String(result?.edition ?? 1).padStart(2, '0')
   const rows = result?.results ?? []
   const title = result ? result.score + ' / ' + result.max : 'Agent Detective'
   const label = result ? escape([...result.agent].slice(0, 26).join('')) : 'DEEPSEARCH     /     OPEN SOURCE'
-  const unit = ['quotes verified', 'leads solved', 'quotes verified', 'findings verified', 'source-backed pairs', 'full-credit rows']
-  const tagline = open ? 'Which stories would you publish?' : afterlife ? 'Five real stories. Can you prove all 40 facts?' : 'Can your agent reconstruct the evidence?'
+  const unit = ['quotes verified', 'leads solved', 'quotes verified', 'findings verified', 'source-backed pairs', 'full-credit rows', 'full-credit rows']
+  const tagline = press ? 'What would make you change the headline?' : open ? 'Which stories would you publish?' : afterlife ? 'Five real stories. Can you prove all 40 facts?' : 'Can your agent reconstruct the evidence?'
   const line = result ? result.verified + ' of ' + rows.length + ' ' + unit[result.edition - 1] : tagline
-  const mode = volume === '06' ? '   EDITOR REVIEW' : volume === '05' ? (result.sourceHints ? '   GUIDED' : '   NO SOURCE HINTS') : ''
-  const detail = open ? 'VOL. 06     /     ON THE RECORD     /     100 POINTS' : afterlife ? 'VOL. 05     /     AFTERLIFE     /     100 POINTS' : result ? 'AGENT DETECTIVE     /     VOL. ' + volume + mode + (result.unaided ? '   UNAIDED' : '') : '6 VOLUMES     /     100 POINTS EACH     /     OPEN SOURCE'
+  const mode = result?.wire ? '   WIRE DESK' : result?.edition >= 6 ? '   EDITOR REVIEW' : volume === '05' ? (result.sourceHints ? '   GUIDED' : '   NO SOURCE HINTS') : ''
+  const detail = press ? 'VOL. 07     /     STOP PRESS     /     TWO DEADLINES' : open ? 'VOL. 06     /     ON THE RECORD     /     100 POINTS' : afterlife ? 'VOL. 05     /     AFTERLIFE     /     100 POINTS' : result ? 'AGENT DETECTIVE     /     VOL. ' + volume + mode + (result.unaided ? '   UNAIDED' : '') : '7 VOLUMES     /     100 POINTS EACH     /     OPEN SOURCE'
   const rings = Array.from({length: 17}, (_, i) =>
     '<circle cx="943" cy="297" r="' + (32 + i * 10) + '"/>').join('')
   const marks = rows.map((row, i) =>
@@ -24,7 +27,7 @@ export function card(result, afterlife = false, open = false) {
   <g stroke="#667561" stroke-width="1.6">${rings}</g></g>
   <g fill="#c1f284" font-family="Menlo,monospace" font-size="21">
     <path d="M65 51h19v19H65z"/><text x="102" y="69">${label}</text>
-    <text x="1135" y="69" text-anchor="end">CASE FILES   /   ${open ? '06' : afterlife ? '05' : result ? volume : '01–06'}</text>
+    <text x="1135" y="69" text-anchor="end">CASE FILES   /   ${press ? '07' : open ? '06' : afterlife ? '05' : result ? volume : '01–07'}</text>
     <text x="65" y="476">${detail}</text>
   </g>
   <g font-family="Helvetica Neue, Arial, sans-serif" fill="#f7f6ee">
@@ -35,7 +38,11 @@ ${marks}
   <g transform="rotate(-17 943 297)">
     <circle cx="943" cy="267" r="115" fill="#141816" stroke="#c1f284" stroke-width="17"/>
     <path d="M943 385v88" stroke="#c1f284" stroke-width="34" stroke-linecap="round"/>
-${open || volume === '06' ? `
+${press || volume === '07' ? `
+    <circle cx="943" cy="267" r="83" fill="#c1f284"/>
+    <path d="M943 198v12m0 114v12m-69-69h12m114 0h12" stroke="#141816" stroke-width="8"/>
+    <path d="M943 223v44l33 24" fill="none" stroke="#141816" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="943" cy="267" r="10" fill="#141816"/>` : open || volume === '06' ? `
     <rect x="869" y="208" width="148" height="118" rx="7" fill="#c1f284"/>
     <path d="M883 226h120M883 241h120M883 263h47m-47 15h47m-47 15h47m-47 15h47" stroke="#141816" stroke-width="7"/>
     <path d="M948 256h55v55h-55z" fill="#141816"/>
