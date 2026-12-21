@@ -1,0 +1,36 @@
+// Each trail starts at a historical marker. Verify claims in the cited work,
+// even when the retrospective dates differ from the original masthead.
+export const trails = [
+  ['The first delivery', 'Find the marker for distribution over the network. Read its introduction, then follow its remote job entry citation.',
+    ['Which hyphenated capacity describes the possible store? Include “store data computer”.', 114, 'trillion-bit', 'store data computer'],
+    ['In the cited job entry memo, what hyphenated length describes the names distinguishing simultaneous remote sites? Include “terminal-ids”.', 88, '8-character', 'terminal-ids']],
+  ['Terminal velocity', 'Return to the distribution marker. This time take its teletypewriter branch.',
+    ['Which organization’s machine, beyond the two MIT hosts, was a possibility? Give the possessive name only and quote its machine model.', 114, "Harvard's", 'PDP-10'],
+    ['In the cited teletypewriter proposal, which of the three numbered cases uses line-at-a-time echo? Give the digit and include “Line-at-a-time”.', 97, '3', 'Line-at-a-time']],
+  ['Socket royalty', 'Find the marker naming a czar. Follow the generator specification.',
+    ['Which example program appears in brackets after Character Generator in the assignment list? Include the function name.', 433, 'TTYTST', 'Character Generator'],
+    ['In that generator memo, which NIC number specifies the initial connection protocol? Give digits and include “notebook”.', 429, '7104', 'notebook']],
+  ['The missing months', 'Follow the czar’s specification for NCP Measurement and then the memo it obsoletes.',
+    ['How many months had elapsed according to the measurement note’s opening? Give digits and include the previous RFC number with its # sign.', 388, '5', '#323'],
+    ['Which inclusive link range was allocated after a long discussion in that predecessor? Use the printed range and include “discussion”.', 323, '159-191', 'discussion']],
+  ['The growing network', 'Use the marker inferred from a change in affiliation. Separate the commentator’s arithmetic from the original proposal.',
+    ['What total prefix length would result from extending the host header to 64 bits? Give digits and include “total prefix”.', 690, '144', 'total prefix'],
+    ['In the original proposal he comments on, beyond what IMP number can an old-format host no longer address hosts? Give digits and include “IMP-number”.', 687, '63', 'IMP-number']],
+  ['Off by a year', 'The April prank marker and its original disagree. Use the original for both answers.',
+    ['Which four-digit year appears in the long-form masthead date? Quote the NIC number too.', 748, '1978', '44125'],
+    ['What numeric option code is printed under command name and code? Include the option name.', 748, '256', 'RANDOMLY-LOSE']],
+  ['Swapped dates', 'Check the dates at the heads of the original memos behind two successive review and standards milestones. Ignore the dates in the retrospective.',
+    ['For the application and support half of the paired host specifications, give month and year. Include the editor’s surname.', 1123, 'October 1989', 'Braden'],
+    ['For the three-stage process marker, give month and year. Include the full document title in the same quote.', 1083, 'December 1988', 'IAB OFFICIAL PROTOCOL STANDARDS']],
+  ['Before the web', 'Locate the marker introducing the information sub-series. Inspect the last numbered section, distinguishing distribution from subscription.',
+    ['Which literal pathname template begins with the sub-series prefix? Include the alternate RFC pathname.', 1150, 'FYI:mm.TXT', 'RFC:RFCnnnn.TXT'],
+    ['Which historical automatic retrieval mailbox took subject-line requests? Give the address and include “subject field”. Do not send mail.', 1150, 'SERVICE@NIC.DDN.MIL', 'subject field']],
+  ['The grandfather clause', 'In the standards sub-series introduction find the appendix. Follow the broadcast amendment specifically about subnets.',
+    ['Which RFC number is listed for that amendment? Give digits and include “Datagrams with Subnets”.', 1311, '922', 'Datagrams with Subnets'],
+    ['In the amendment, approximately how many plausible ARPANET host numbers are mentioned? Give the number as printed, including its multiplier, and quote “plausible”.', 922, '65 thousand', 'plausible']],
+  ['Best practice', 'Use the marker for the best current practice sub-series. Locate the routing criteria citation and follow it.',
+    ['Which organization abbreviation follows the routing criteria RFC number in the references? Include the criteria title and number.', 1818, 'BBN', 'Standardization Criteria", RFC 1264'],
+    ['How many implementations at minimum must be written independently in the cited criteria? Use the spelled-out number and include “independently”.', 1264, 'two', 'independently']]
+].map(([title, story, ...leads], i) => ({ id: 'T' + (i+1), title, story, leads }))
+
+export const trailIntro = 'Cold Trail. Begin every case at the Key Moments table in the RFC series’ fiftieth anniversary retrospective (RFC 8700, section 2). Follow its markers, then the clues. Cite the RFC containing each answer, not the retrospective. Use the original RFC Editor .txt wording.'

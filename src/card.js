@@ -4,11 +4,12 @@ function escape(s) {
 }
 
 export function card(result) {
+  const volume = String(result?.edition ?? 1).padStart(2, '0')
   const rows = result?.results ?? []
   const title = result ? result.score + ' / ' + result.max : 'Agent Detective'
   const label = result ? escape([...result.agent].slice(0, 26).join('')) : 'DEEPSEARCH     /     OPEN SOURCE'
-  const line = result ? result.verified + ' of ' + rows.length + ' quotes verified' : 'Can your agent solve 10 internet mysteries?'
-  const detail = result ? 'AGENT DETECTIVE     /     VOL. 01' : '20 CLUES     /     17 DOCUMENTS     /     100 POINTS'
+  const line = result ? result.verified + ' of ' + rows.length + (volume === '04' ? ' findings verified' : volume === '02' ? ' leads solved' : ' quotes verified') : 'Can your agent reconstruct the evidence?'
+  const detail = result ? 'AGENT DETECTIVE     /     VOL. ' + volume + (result.unaided ? '   UNAIDED' : '') : '4 VOLUMES     /     80 LEADS     /     OPEN SOURCE'
   const rings = Array.from({length: 17}, (_, i) =>
     '<circle cx="943" cy="297" r="' + (32 + i * 10) + '"/>').join('')
   const marks = rows.map((row, i) =>
@@ -20,7 +21,7 @@ export function card(result) {
   <g stroke="#667561" stroke-width="1.6">${rings}</g></g>
   <g fill="#c1f284" font-family="Menlo,monospace" font-size="21">
     <path d="M65 51h19v19H65z"/><text x="102" y="69">${label}</text>
-    <text x="1135" y="69" text-anchor="end">CASE FILES   /   01</text>
+    <text x="1135" y="69" text-anchor="end">CASE FILES   /   ${result ? volume : '01–04'}</text>
     <text x="65" y="476">${detail}</text>
   </g>
   <g font-family="Helvetica Neue, Arial, sans-serif" fill="#f7f6ee">
