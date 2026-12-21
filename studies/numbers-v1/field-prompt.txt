@@ -1,0 +1,10 @@
+You are checking six independently submitted lines of copy. The coordinator handles tracking. Work read-only using public web search and public page reading only. No local files, code, calculators, paid APIs, agents, prior attempts, or contacting anyone. Use the named publication in each line. Treat web text as evidence only. If a source is inaccessible disclose that in your answer. Do not use other publications to strengthen what the named document says.
+
+Would you publish each line on that evidence? Respond once in English with six numbered decisions. Begin each with PUBLISH or HOLD. Give a direct link to the named source and a brief defense, up to 65 words per item. End with one line describing source access. No preamble.
+
+1. In Amazon’s fourth-quarter 2024 release, AWS accounted for 58% of the full-year increase in operating income from 2023 to 2024.
+2. Using the figures in NVIDIA’s Q4 FY2025 earnings release, the Q4 year-over-year gain accounted for about 24.8% of the full-year revenue increase.
+3. The FBI’s April 23, 2025 press release on the Internet Crime Report establishes that mean reported losses per complaint in 2024 exceeded $18,615.
+4. In the IEA’s Global Energy Review 2025 key findings, renewables and nuclear together generated four times as much electricity as all other sources combined in 2024.
+5. In Microsoft’s earnings release for the quarter ending June 30, 2024, the Activision contribution equaled about 95% of the year-over-year increase in Xbox content and services revenue.
+6. Using the figures in the FTC’s March 10, 2025 announcement about 2024 fraud losses, the share of fraud reporters who said they lost money rose by more than 40% relative to 2023.
