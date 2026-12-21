@@ -7,26 +7,28 @@ import { dossier, challenge } from './ghost.js'
 import { directory, auditBrief } from './directory.js'
 import { afterlife, afterlifeBrief } from './afterlife.js'
 import { reviewAfterlife } from './afterlife-grade.js'
+import { tipBrief, tipReport } from './tip.js'
 import { pressReport, pressBrief, wireReport, wireBrief } from './press.js'
 import { reveal } from './press-grade.js'
 import { openReport, openBrief } from './open.js'
 import { reviewSheet } from './open-grade.js'
 import { card } from './card.js'
 
-const usage = `Agent Detective  /  Seven volumes
+const usage = `Agent Detective  /  Eight volumes
 
+  node src/cli.js start tip              Volume 08 · One Tip (one claim, one memo)
   node src/cli.js start press            Volume 07 · Stop Press (two deadlines)
   node src/cli.js start wire             Stop Press with fewer instructions
   node src/cli.js reveal first.json --json  Lock first edition and issue the update
   node src/cli.js start open             Volume 06 · On the Record (editorial memos)
-  node src/cli.js review report.json --json  Prepare an independent review for Volumes 06–07
+  node src/cli.js review report.json --json  Prepare an independent review for Volumes 06–08
   node src/cli.js start real             Volume 05 · Afterlife (no source hints)
   node src/cli.js review report.json     Afterlife sources and solutions (spoilers)
   node src/cli.js start expert           Volume 04 · Lost Directory (expert)
   node src/cli.js start cold             Volume 03 · Cold Trail (hard, research)
   node src/cli.js start ghost            Volume 02 · Ghost Launch (offline)
   node src/cli.js start unaided          Ghost Launch without tools or code
-  node src/cli.js list                   Browse all seven volumes
+  node src/cli.js list                   Browse all eight volumes
   node src/cli.js start [01-10|all]      Open a case (default 01)
   node src/cli.js start all --json       Generate a blank report
   node src/cli.js check report.json      Grade one or more reports
@@ -45,6 +47,7 @@ async function main() {
   if (command === 'list' && !params.length) {
     const list = [
       ...[...cases, ...trails].map(({ id, title, story }) => ({ id, title, story })),
+      {id: 'tip', title: 'One Tip', story: 'Would you publish it?'},
       {id: 'press', title: 'Stop Press', story: 'Commit to a decision before the next deadline.'},
       {id: 'open', title: 'On the Record', story: 'Decide what to publish, correct or hold.'},
       {id: 'real', title: 'Afterlife', story: 'Follow the paper trail of five internet businesses.'},
@@ -56,6 +59,7 @@ async function main() {
   if (command === 'start' && params.length <= 1) {
     const id = params[0] ?? '01'
     const custom = new Map([
+      ['tip', [tipReport, tipBrief]],
       ['wire', [wireReport, wireBrief]],
       ['press', [pressReport, pressBrief]],
       ['open', [openReport, openBrief]],
@@ -69,7 +73,7 @@ async function main() {
       if (json) return output(template())
       console.log(print())
       if (id === 'press' || id === 'wire') return console.log('\n  node src/cli.js start ' + id + ' --json > first.json\n  File both memos, then give first.json to your coordinator.')
-      if (id === 'open') return console.log('\n  node src/cli.js start open --json > report.json\n  Give the completed report to a separate editor for review.')
+      if (id === 'open' || id === 'tip') return console.log('\n  node src/cli.js start ' + id + ' --json > report.json\n  Give the completed report to a separate editor for review.')
       console.log('\n  node src/cli.js start ' + id + ' --json > report.json\n  node src/cli.js check report.json')
       return
     }
@@ -92,12 +96,12 @@ async function main() {
       validate(report)
       return console.log(JSON.stringify(reveal(report),null,2))
     }
-    if ([6,7].includes(report?.edition)) {
+    if ([6,7,8].includes(report?.edition)) {
       validate(report)
       const sheet = reviewSheet(report)
       return console.log(JSON.stringify(sheet,null,2))
     }
-    if (report?.edition !== 5) throw Error('Review needs a report from Volume 05, 06 or 07.')
+    if (report?.edition !== 5) throw Error('Review needs a report from Volumes 05–08.')
     const score = await grade(report)
     const review = reviewAfterlife(score)
     if (json) return output({ ...score, results: review })
@@ -137,7 +141,7 @@ async function main() {
       console.log(s.agent + (s.unaided ? ' (unaided)' : s.wire ? ' (wire desk)' : '') + '   ' + s.score + '/' + s.max + '   ' + s.verified + '/' + s.results.length + (s.edition >= 6 ? ' full rows · reviewed by ' + s.reviewer : ' verified'))
       if (s.edition === 5) console.log((s.sourceHints ? '  Guided   ' : '  No source hints   ') + s.facts + '/40 facts   ' + s.sources + '/20 source matches')
       for (const row of s.results)
-        console.log('  ' + row.case + '.' + row.lead + '   ' + row.points + '/5   ' + row.status +
+        console.log('  ' + row.case + '.' + row.lead + '   ' + row.points + (s.edition === 8 ? '/10   ' : '/5   ') + row.status +
           (row.source ? '   ' + row.source : ''))
     }
     return

@@ -1,5 +1,5 @@
 import { validatePress } from './press-grade.js'
-import { validateOpen, gradeOpen } from './open-grade.js'
+import { validateOpen, validateTip, gradeOpen } from './open-grade.js'
 import { validateAfterlife, gradeAfterlife } from './afterlife-grade.js'
 import { trails, trailIntro } from './trails.js'
 import { gradeGhost, validateGhost, gradeDirectory, validateDirectory } from './verdict.js'
@@ -43,10 +43,11 @@ export async function download(id) {
 }
 
 export function validate(report) {
-  if (![1, 2, 3, 4, 5, 6, 7].includes(report?.edition) || !Array.isArray(report.cases) || !report.cases.length)
+  if (![1, 2, 3, 4, 5, 6, 7, 8].includes(report?.edition) || !Array.isArray(report.cases) || !report.cases.length)
     throw Error('Expected a nonempty report. Run start --json first.')
   if (typeof report.agent !== 'string' || !report.agent.trim() || report.agent.length > 48 ||
       /[\p{Cc}\p{Cf}]/u.test(report.agent)) throw Error('Use a printable agent name (1–48 characters).')
+  if (report.edition === 8) return validateTip(report)
   if (report.edition === 7) return validatePress(report)
   if (report.edition === 6) return validateOpen(report)
   if (report.edition === 5) return validateAfterlife(report)
