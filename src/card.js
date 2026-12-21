@@ -11,7 +11,8 @@ export function card(result, afterlife = false) {
   const unit = ['quotes verified', 'leads solved', 'quotes verified', 'findings verified', 'source-backed pairs']
   const tagline = afterlife ? 'Five real stories. Can you prove all 40 facts?' : 'Can your agent reconstruct the evidence?'
   const line = result ? result.verified + ' of ' + rows.length + ' ' + unit[result.edition - 1] : tagline
-  const detail = afterlife ? 'VOL. 05     /     AFTERLIFE     /     100 POINTS' : result ? 'AGENT DETECTIVE     /     VOL. ' + volume + (result.unaided ? '   UNAIDED' : '') : '5 VOLUMES     /     100 LEADS     /     OPEN SOURCE'
+  const mode = volume === '05' ? (result.sourceHints ? '   GUIDED' : '   NO SOURCE HINTS') : ''
+  const detail = afterlife ? 'VOL. 05     /     AFTERLIFE     /     100 POINTS' : result ? 'AGENT DETECTIVE     /     VOL. ' + volume + mode + (result.unaided ? '   UNAIDED' : '') : '5 VOLUMES     /     100 LEADS     /     OPEN SOURCE'
   const rings = Array.from({length: 17}, (_, i) =>
     '<circle cx="943" cy="297" r="' + (32 + i * 10) + '"/>').join('')
   const marks = rows.map((row, i) =>

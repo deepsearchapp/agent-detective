@@ -6,7 +6,11 @@ export const records = [
     "b": "2001-01-18",
     "title": "IPET Holdings · Dissolution",
     "note": "Shareholders approved liquidation and the name change on January 16. The certificate of dissolution took effect two days later.",
-    "source": "https://www.sec.gov/Archives/edgar/data/1100683/000089161802003872/f83717e10vq.htm"
+    "source": "https://www.sec.gov/Archives/edgar/data/1100683/000089161802003872/f83717e10vq.htm",
+    "additionalSources": [
+      "https://www.sec.gov/Archives/edgar/data/1100683/000089161802003177/f82778ae10vkza.htm",
+      "https://www.sec.gov/Archives/edgar/data/1100683/000089161802001559/f80264e10-k.htm"
+    ]
   },
   {
     "a": "0.075",
@@ -34,8 +38,13 @@ export const records = [
     "a": "859.8",
     "b": "7.8",
     "title": "AOL · Bebo acquisition",
-    "note": "The price net of cash acquired includes $852 million paid in May 2008 and $7.8 million paid in early 2009.",
-    "source": "https://www.sec.gov/Archives/edgar/data/1468516/000119312510045310/d10k.htm"
+    "note": "The price net of cash acquired includes $852 million paid in May 2008 and $7.8 million paid in early 2009. Time Warner reported both figures in whole millions. In the version without hints, cite that record to use its precision.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1468516/000119312510045310/d10k.htm",
+    "rounded": {
+      "a": "860",
+      "b": "8",
+      "source": "https://www.sec.gov/Archives/edgar/data/1105705/000095014409001481/g17605e10vk.htm"
+    }
   },
   {
     "a": "2.2",
@@ -63,7 +72,11 @@ export const records = [
     "b": "Archive Team",
     "title": "Library of Congress · Born-digital test data",
     "note": "The Signal dates the US GeoCities discontinuation to October 26 and describes the rescue as partial.",
-    "source": "https://blogs.loc.gov/thesignal/2014/03/where-are-the-born-digital-archives-test-data-sets/"
+    "source": "https://blogs.loc.gov/thesignal/2014/03/where-are-the-born-digital-archives-test-data-sets/",
+    "additionalSources": [
+      "https://ascii.textfiles.com/archives/2720",
+      "https://archive.org/web/geocities.php"
+    ]
   },
   {
     "a": "642",
@@ -83,22 +96,31 @@ export const records = [
     "a": "51000",
     "b": "Deleted City",
     "title": "Library of Congress · Interfaces and exhibition",
-    "note": "The post distinguishes 51,000 MIDI files and Vijgen’s Deleted City from the separate reenactment by Lialina and Espenschied.",
-    "source": "https://blogs.loc.gov/thesignal/2014/01/interface-exhibition-artwork-geocities-deleted-city-and-the-future-of-interfaces-to-digital-collections/"
+    "note": "The post distinguishes 51,000 MIDI files and Vijgen’s Deleted City from the separate reenactment by Lialina and Espenschied. The artist uses the longer title The Deleted City.",
+    "source": "https://blogs.loc.gov/thesignal/2014/01/interface-exhibition-artwork-geocities-deleted-city-and-the-future-of-interfaces-to-digital-collections/",
+    "alternateTitle": "The Deleted City",
+    "titleSource": "https://deletedcity.net/"
   },
   {
     "a": "2011-04-29",
     "b": "2011-05-13",
     "title": "Archive Team · Google Video (Archive)",
     "note": "The reproduced email gave different dates for viewing and downloading. These were plans, not observations of a shutdown.",
-    "source": "https://wiki.archiveteam.org/index.php/Google_Video_%28Archive%29"
+    "source": "https://wiki.archiveteam.org/index.php/Google_Video_%28Archive%29",
+    "additionalSources": [
+      "https://techcrunch.com/2011/04/15/google-video-prepares-to-enter-the-deadpool-for-good/",
+      "https://www.ghacks.net/2011/04/16/google-video-closing-down-what-you-need-to-know/"
+    ]
   },
   {
     "a": "2011-04-22",
     "b": "Upload Videos to YouTube",
     "title": "YouTube · Migration update",
     "note": "The receiving platform withdrew the playback deadline and offered a manual transfer option.",
-    "source": "https://blog.youtube/news-and-events/update-on-google-video-finding-easier/"
+    "source": "https://blog.youtube/news-and-events/update-on-google-video-finding-easier/",
+    "additionalSources": [
+      "https://developers.google.com/search/blog/2011/04/update-on-google-video-finding-easier"
+    ]
   },
   {
     "a": "googlegargle",
@@ -112,7 +134,11 @@ export const records = [
     "b": "private",
     "title": "YouTube · Google Video content moving to YouTube",
     "note": "The later post told users to act before August 20. Remaining videos would start out private.",
-    "source": "https://blog.youtube/news-and-events/google-video-content-moving-to-youtube/"
+    "source": "https://blog.youtube/news-and-events/google-video-content-moving-to-youtube/",
+    "additionalSources": [
+      "https://googleblog.blogspot.com/2012/07/spring-cleaning-in-summer.html",
+      "https://blog.google/inside-google/company-announcements/spring-cleaning-in-summer/"
+    ]
   },
   {
     "a": "2750",
@@ -133,7 +159,10 @@ export const records = [
     "b": "495",
     "title": "eBay · 2010 annual report",
     "note": "The retained interest was valued at approximately $620 million. Deduct the $125 million note principal for a $495 million difference.",
-    "source": "https://www.sec.gov/Archives/edgar/data/1065088/000106508811000003/ebay10k20101231.htm"
+    "source": "https://www.sec.gov/Archives/edgar/data/1065088/000106508811000003/ebay10k20101231.htm",
+    "additionalSources": [
+      "https://www.sec.gov/Archives/edgar/data/1065088/000119312510033324/d10k.htm"
+    ]
   },
   {
     "a": "2011-10-13",

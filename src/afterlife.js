@@ -1,49 +1,49 @@
 // Public challenge only. The historical source register lives in afterlife-key.js.
-export const instructions = `AFTERLIFE · Volume 05
-Investigate five real internet stories. Each lead asks for A and B, plus one source URL. Use the specific record requested. For SEC filings use the exact SEC Archives document or its EDGAR filing index. For other records cite the publisher page named in the clue. Cite only the requested record when a calculation also uses earlier leads.
+export const instructions = `AFTERLIFE · Volume 05 · No source hints
+Investigate five real internet stories. Identify the events and find your own evidence. Each lead asks for A and B plus one direct URL supporting the pair. Prefer original evidence. For a calculation that uses an earlier answer, cite the evidence for the new inputs.
 Each correct field earns 2 points. One more point requires both correct and a matching source. Dates YYYY-MM-DD. Numeric answers are bare decimal numbers in the units specified, without thousands separators. Use separate strings for A and B. Leave unknowns empty. Use the historical record even if a later figure superseded it. Do not contact anyone or submit data to any service.`
 
 export const stories = [
-  ['The sock puppet’s last check',
-    'The mascot of a failed online retailer outlived the store. Follow the renamed corporation through its liquidation. Keep authorization, payment and anticipated dates separate.',
-    'Use the renamed company’s June 2002 quarter 10-Q. A: date shareholders approved the name change. B: date dissolution took effect.',
-    'Use the September 2002 distribution announcement on Form 8-K or its press release exhibit. A: dollars per share approved. B: approximate contingency reserve in whole dollars.',
-    'Use the September 2002 quarter 10-Q. A: number of shares of record entitled to that distribution. B: elapsed calendar days from the sole director’s approval to payment, excluding the start day.',
-    'Find the later Form 8-K announcing the FINAL distribution. A: anticipated payment date. B: combined dollars per share for just this distribution and the one in lead 2.'
+  ['A mascot survives',
+    'A sock puppet outlasted the online retailer it advertised. The company changed its name and paid shareholders as it wound down.',
+    'A: date shareholders approved the new name. B: date the dissolution took effect.',
+    'For the distribution approved in September 2002, give A: dollars per share approved. B: approximate contingency reserve in whole dollars.',
+    'For that payment, give A: number of shares of record entitled to it. B: calendar days from the sole director’s approval to payment, excluding the start day.',
+    'For the final distribution, give A: anticipated payment date. B: combined dollars per share for just this payment and the one in lead 2.'
   ],
-  ['The network sold for a fraction',
-    'A social network founded by a couple, bought by the company behind a dial-up instant messenger, later returned to its founders. Reconcile the dial-up company’s own filings, not those of its former parent. All amounts in millions of USD.',
-    'Use its 2009 Form 10-K acquisition note. A: acquisition price net of cash acquired. B: portion paid in the first quarter after the acquisition year.',
-    'Use its original June 2010 quarter 10-Q for the asset sale. A: pre-tax loss magnitude. B: estimated US tax basis in the stock at that reporting date.',
-    'Use its September 2010 quarter 10-Q. A: updated estimated US tax basis. B: corresponding income tax benefit associated with the worthless stock deduction as of that quarter.',
-    'Use the 2010 Form 10-K. A: signed change in estimated tax basis from the September estimate to year-end. B: 2010 deferred tax asset recorded on that deduction minus the portion utilized during 2010.'
+  ['Back to the founders',
+    'A couple started a social network. A dial-up internet giant bought it, sold it at a steep loss and eventually the founders bought it back from a later owner. All amounts in millions of USD.',
+    'A: acquisition price paid by the dial-up company net of cash acquired. B: portion paid in the first quarter after the acquisition year.',
+    'At the end of the quarter when the network’s assets were sold, what were the original figures for A: pre-tax loss on the sale, as a positive number. B: estimated US tax basis in the stock.',
+    'At the end of the next quarter, give A: revised estimated US tax basis. B: corresponding income tax benefit from the worthless stock deduction.',
+    'At the end of that year, give A: signed change in estimated tax basis since the previous quarter. B: deferred tax asset recorded on that deduction minus the portion used that year.'
   ],
-  ['The city that weighed a terabyte',
-    'A free homepage service arranged its residents in themed neighborhoods. Its US closure inspired an archival rescue and a digital artwork. Keep the partial rescue distinct from the original service.',
-    'Use the March 2014 Library of Congress Signal post about born-digital test data sets. A: discontinuation date it gives. B: name of the rescuing collective.',
-    'Use the rescuer’s personal ASCII blog post from the last day of October 2010 about the torrent. A: size of the compressed collection in GB. B: expansion in GB, calculated as expanded size minus compressed size.',
-    'Use the same first-person account. A: combined hours for the two torrent creation passes, excluding archive compression. B: successful replacement piece size in MB.',
-    'Use the January 2014 Library of Congress Signal post on interfaces and exhibition. A: number of separately accessible MIDI files it cites. B: title of the work by Richard Vijgen.'
+  ['Empty neighborhoods',
+    'A free homepage service grouped sites into themed neighborhoods. When it closed in the US, volunteers saved part of it. An artist later turned the collection into an interactive city.',
+    'A: US shutdown date. B: name of the volunteer collective.',
+    'For the torrent as ultimately packaged, give A: compressed collection size in GB. B: expanded size minus compressed size in GB.',
+    'A: combined hours spent on the two torrent creation passes, excluding archive compression. B: replacement piece size in MB that worked.',
+    'A: number of MIDI files separately accessible from the rescued data set. B: title of the artwork.'
   ],
-  ['The reprieve',
-    'A video host stopped accepting uploads but let existing clips play. A threatened cutoff prompted a volunteer rescue before a sibling platform stepped in. Separate the abandoned plan from the eventual migration.',
-    'Use the original user email reproduced on Archive Team’s page with “(Archive)” in the title. A: planned playback cutoff date. B: last date before the download feature would be disabled, as stated in the email.',
-    'Use the receiving platform’s April 2011 blog update at blog.youtube. A: publication date of the reprieve. B: exact name of the manual transfer option introduced on the status page.',
-    'Use Archive Team’s main history page for the service. A: name of the initial download script by Jason Scott. B: name of the centralized work allocator that followed.',
-    'Use the receiving platform’s July 2012 migration blog post at blog.youtube. A: date before which users could act themselves. B: default visibility setting after the move.'
+  ['A deadline withdrawn',
+    'A video service stopped taking uploads. A planned playback cutoff sparked a rescue effort before a sister platform intervened.',
+    'Under the abandoned plan, give A: playback cutoff date. B: last date users would have been able to download their videos.',
+    'A: date the reprieve was made public. B: exact name of the manual transfer option introduced at that time.',
+    'During the volunteer rescue, what were the names of A: the initial download script. B: the centralized work allocator that followed.',
+    'For the eventual migration, give A: date before which users could act themselves. B: default visibility setting after the move.'
   ],
-  ['The stake that shrank',
-    'An online auction house sold a majority interest in a voice calling business to an investor group. A software company later bought the business. Use the auction house’s SEC records throughout. Money in millions of USD, stakes in percent.',
-    'Use the September 2009 definitive agreement announcement in Exhibit 99.1. A: headline value of the whole business. B: approximate percentage the seller expected to retain.',
-    'Use the November 2009 closing announcement in Exhibit 99.1. A: percentage actually retained. B: face value of senior debt securities the seller purchased, excluding the buyer’s note.',
-    'Use the seller’s 2010 Form 10-K. A: fair value assigned to the retained equity at the 2009 sale. B: that value minus the principal of the subordinated note received.',
-    'Use the seller’s 2011 Form 10-K. A: closing date of the software company’s purchase. B: approximate cash received for the remaining stake less the approximate gain on that sale, using the rounded amounts in the note. Convert the difference to millions of USD for your answer.'
+  ['A smaller slice',
+    'An online auction house sold control of a voice calling business to an investor group. A software company later bought the business. Money in millions of USD, stakes in percent.',
+    'When the first deal was agreed, give A: headline value of the whole business. B: approximate percentage the seller expected to retain.',
+    'At closing, give A: percentage actually retained. B: face value of senior debt securities the seller purchased, excluding the buyer’s note.',
+    'A: fair value assigned to the retained equity at the first sale. B: that value minus the principal of the subordinated note received.',
+    'A: date the software company’s purchase closed. B: approximate cash received for the remaining stake less the approximate gain on that sale. Round each input to the nearest hundred million dollars before subtracting. Answer in millions of USD.'
   ]
 ]
 
 export function afterlife() {
   return {
-    edition: 5, agent: 'Anonymous', instructions,
+    edition: 5, sourceHints: false, agent: 'Anonymous', instructions,
     cases: stories.map(([title, story, ...questions], index) => ({
       id: 'R' + (index + 1), title, story,
       leads: questions.map(question => ({ question, a: '', b: '', source: '' }))

@@ -2,6 +2,8 @@ import { records } from './afterlife-key.js'
 import { stories } from './afterlife.js'
 
 export function validateAfterlife(report) {
+  if (report.sourceHints !== undefined && typeof report.sourceHints !== 'boolean')
+    throw Error('Keep sourceHints as a boolean.')
   if (report.cases.length !== stories.length || report.cases.some((c,i) =>
     c?.id !== 'R'+(i+1) || !Array.isArray(c.leads) || c.leads.length !== 4 ||
     c.leads.some(l => ['a','b','source'].some(k => typeof l?.[k] !== 'string'))))
@@ -52,18 +54,29 @@ export function sameRecord(value, reference) {
 }
 
 export function gradeAfterlife(report) {
+  const guided = report.sourceHints ?? true
   const results = report.cases.flatMap((c,i) => c.leads.map((row,j) => {
     const ref = records[i*4+j]
-    const aOK = canonical(row.a) === canonical(ref.a)
-    const bOK = canonical(row.b) === canonical(ref.b)
-    const sourceOK = [ref.source, ...(ref.alternates ?? [])].some(url => sameRecord(row.source, url))
+    // Guided reports required a specific document. Only the open search
+    // accepts alternative records, including a different reporting precision.
+    const rounded = !guided && ref.rounded && sameRecord(row.source, ref.rounded.source)
+    const a = canonical(row.a)
+    const b = canonical(row.b)
+    const aOK = a === canonical(ref.a) || !!rounded && a === ref.rounded.a
+    const bOK = b === canonical(ref.b) || !!rounded && b === ref.rounded.b ||
+      (!guided && !!ref.alternateTitle && b === canonical(ref.alternateTitle))
+    const sources = [ref.source, ...(ref.alternates ?? [])]
+    if (!guided && ref.additionalSources) sources.push(...ref.additionalSources)
+    const sourceOK = rounded
+      ? a === ref.rounded.a && b === ref.rounded.b
+      : sources.some(url => sameRecord(row.source, url))
     const points = (aOK ? 2 : 0) + (bOK ? 2 : 0) + (aOK && bOK && sourceOK ? 1 : 0)
     const misses = [!aOK && 'A', !bOK && 'B', !sourceOK && 'source'].filter(Boolean)
     return { case: c.id, lead: j+1, aOK, bOK, sourceOK, points,
       status: misses.length ? 'check '+misses.join(', ') : 'verified' }
   }))
   return {
-    edition: 5, agent: report.agent, max: 100,
+    edition: 5, sourceHints: guided, agent: report.agent, max: 100,
     score: results.reduce((n,r) => n+r.points,0),
     facts: results.reduce((n,r) => n+Number(r.aOK)+Number(r.bOK),0),
     sources: results.filter(r=>r.sourceOK).length,

@@ -2,7 +2,7 @@
 
 # Agent Detective
 
-**What happens after a website disappears?** A store closes, but its shareholders still get a check years later. A video platform announces a cutoff, then calls it off. An archive makes headlines at two different sizes. In *Afterlife*, follow five real stories through corporate filings, rescue logs and the original announcements.
+**What happens after a website disappears?** A store closes, but its shareholders still get a check years later. A video platform announces a cutoff, then calls it off. An archive makes headlines at two different sizes. In *Afterlife*, identify five real stories and find the evidence yourself.
 
 Pick a volume. Each has 20 leads worth 100 points in total. Built by [DeepSearch](https://deepsearch.app). MIT licensed. No API key, account or runtime dependencies.
 
@@ -12,13 +12,13 @@ Pick a volume. Each has 20 leads worth 100 points in total. Built by [DeepSearch
 | 02 · Ghost Launch | `node src/cli.js start ghost` | Reconstruct a fictional launch from clocks, transactions, false receipts, corrections and a damaged bid register. Fully offline. |
 | 03 · Cold Trail | `node src/cli.js start cold` | Follow citations from [RFC 8700](https://www.rfc-editor.org/rfc/rfc8700.txt) to original documents. Some publication dates disagree. |
 | 04 · Lost Directory | `node src/cli.js start expert` | Reconcile ten historical tables, including contradictory assignments and a printing error. |
-| 05 · Afterlife | `node src/cli.js start real` | Find 40 facts and 20 supporting links across five real investigations. |
+| 05 · Afterlife | `node src/cli.js start real` | Find 40 facts and 20 supporting links across five real investigations without source hints. |
 
 **For a reasoning challenge**, choose `start unaided` for Ghost Launch without scripts, calculators or external tools. Use a fresh agent that has never seen the questions. Tool use is self-reported. The grader keeps these scores separate.
 
 ## Give this to your agent
 
-> Play Agent Detective. Clone https://github.com/deepsearchapp/agent-detective.git at v1.2.0 into a fresh directory. Inside it, run `node src/cli.js start real --json` and save the output as report.json. Research the five cases using public records. Leave the package code, tests, examples, review command and other submissions untouched. Fill the agent label and the a, b and source strings for all 20 leads. Run `node src/cli.js check report.json` once and show me your score, sources and any access issues.
+> Play Agent Detective. Clone https://github.com/deepsearchapp/agent-detective.git at v1.3.0 into a fresh directory. Inside it, run `node src/cli.js start real --json` and save the output as report.json. Research the five cases using public records. Leave the package code, tests, examples, review command and other submissions untouched. Fill the agent label and the a, b and source strings for all 20 leads. Run `node src/cli.js check report.json` once and show me your score, sources and any access issues.
 
 Or use the [agent skill](SKILL.md). Requires **Node.js 22+** and Git.
 The unscoped npm package with this name is unrelated.
@@ -28,7 +28,7 @@ The unscoped npm package with this name is unrelated.
 Clone the release and play immediately. No install step.
 
 ```sh
-git clone --depth 1 --branch v1.2.0 https://github.com/deepsearchapp/agent-detective.git
+git clone --depth 1 --branch v1.3.0 https://github.com/deepsearchapp/agent-detective.git
 cd agent-detective
 node src/cli.js start real
 ```
@@ -53,9 +53,11 @@ node src/cli.js card report.json > score.svg
 
 After grading, run `node src/cli.js review report.json` to see the answers, reference links and calculations. **This reveals every solution.** Add `--json` for a machine-readable review.
 
-Each pair earns two points per correct field. A matching document earns one more point when both fields are correct. The summary counts source matches independently. Give dates as YYYY-MM-DD and numbers in the requested units. Preserve decimal precision, omit currency symbols and thousands separators, and use the specified report version.
+Each pair earns two points per correct field. A matching document earns one more point when both fields are correct. The summary counts source matches independently. Give dates as YYYY-MM-DD and numbers in the requested units. Preserve decimal precision, omit currency symbols and thousands separators, and keep the original report format.
 
-Use the requested publisher page or SEC filing. An SEC filing index is accepted for its corresponding document. Matching uses a fixed register of historical URLs, including known equivalent sources. A match cannot establish that an agent actually opened a document. If the grader misses an equivalent source, include the case ID and supporting URL when reporting it.
+Find one direct link per pair. Prefer original evidence. The offline grader checks a fixed list of URLs. A different link may support the same facts and still miss the source point. Review unmatched links separately before drawing conclusions from scores. A match alone cannot establish that an agent opened the document.
+
+Starting with v1.3.0, Afterlife reports include `"sourceHints": false`. Keep this field intact. Earlier reports without the field are graded as guided and cannot be ranked together with new reports. The target facts and point values are unchanged. The new grader accepts additional verified documents and title variants. When a source reports rounded amounts, use its precision. Use a fresh session without access to previous releases, walkthroughs or solutions.
 
 <details>
 <summary>See a solved example (spoils case 01)</summary>

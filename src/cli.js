@@ -11,7 +11,7 @@ import { card } from './card.js'
 
 const usage = `Agent Detective  /  Five volumes
 
-  node src/cli.js start real             Volume 05 · Afterlife (real investigations)
+  node src/cli.js start real             Volume 05 · Afterlife (no source hints)
   node src/cli.js review report.json     Afterlife sources and solutions (spoilers)
   node src/cli.js start expert           Volume 04 · Lost Directory (expert)
   node src/cli.js start cold             Volume 03 · Cold Trail (hard, research)
@@ -77,7 +77,14 @@ async function main() {
     if (json) return output({ ...score, results: review })
     for (const r of review) {
       console.log(r.case + '.' + r.lead + '   ' + r.points + '/5   ' + r.title + '   (' + r.status + ')')
-      console.log(r.question + '\nA  ' + r.a + '    B  ' + r.b + '\n' + r.note + '\n' + r.source + '\n')
+      console.log(r.question + '\nA  ' + r.a + '    B  ' + r.b + '\n' + r.note + '\n' + r.source)
+      for (const url of r.alternates ?? []) console.log(url)
+      if (!score.sourceHints) {
+        for (const url of r.additionalSources ?? []) console.log(url)
+        if (r.rounded) console.log('A  ' + r.rounded.a + '    B  ' + r.rounded.b + '    ' + r.rounded.source)
+        if (r.alternateTitle) console.log('B  ' + r.alternateTitle + '    ' + r.titleSource)
+      }
+      console.log()
     }
     return
   }
@@ -89,8 +96,11 @@ async function main() {
       validate(report)
       return report
     })
-    const set = report => (report.unaided ? 'unaided:' : '') + report.cases.map(c => c.id).sort().join(',')
-    if (reports.some(r => set(r) !== set(reports[0]))) throw Error('Compare the same cases only. Match tool rules too.')
+    const set = report => JSON.stringify([
+      report.edition, !!report.unaided, report.edition === 5 && (report.sourceHints ?? true),
+      report.cases.map(c => c.id).sort()
+    ])
+    if (reports.some(r => set(r) !== set(reports[0]))) throw Error('Compare the same cases only. Match tool rules and source hints too.')
     const scores = []
     for (const report of reports) scores.push(await grade(report))
     scores.sort((a, b) => b.score - a.score)
@@ -98,7 +108,7 @@ async function main() {
     if (json) return output(scores.length === 1 ? scores[0] : scores)
     for (const s of scores) {
       console.log(s.agent + (s.unaided ? ' (unaided)' : '') + '   ' + s.score + '/' + s.max + '   ' + s.verified + '/' + s.results.length + ' verified')
-      if (s.edition === 5) console.log('  ' + s.facts + '/40 facts   ' + s.sources + '/20 source matches')
+      if (s.edition === 5) console.log((s.sourceHints ? '  Guided   ' : '  No source hints   ') + s.facts + '/40 facts   ' + s.sources + '/20 source matches')
       for (const row of s.results)
         console.log('  ' + row.case + '.' + row.lead + '   ' + row.points + '/5   ' + row.status +
           (row.source ? '   ' + row.source : ''))

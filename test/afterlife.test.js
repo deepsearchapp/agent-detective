@@ -1,3 +1,6 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
@@ -114,4 +117,69 @@ test('verify derived values using the historical inputs', () => {
   assert.equal(13+13, +records[10].a)
   assert.equal(620-125, +records[18].b)
   assert.equal(2300-1700, +records[19].b)
+})
+
+test('both public briefs leave source discovery to the player', () => {
+  const hints = /https?:|\b(?:SEC|EDGAR|10-K|10-Q|8-K|exhibit|filings?|blog|YouTube|Archive Team|Jason Scott|Richard Vijgen|Library of Congress|Signal|press release)\b/i
+  for (const args of [['start','real'],['start','real','--json']]) {
+    const output = run(args)
+    assert.equal(output.status,0)
+    assert.doesNotMatch(output.stdout,hints)
+  }
+  assert.equal(afterlife().sourceHints,false)
+})
+
+test('keep earlier guided scores separate from first attempts without hints', async t => {
+  const guided = solved()
+  delete guided.sourceHints
+  const legacy = await grade(guided,offline)
+  assert.equal(legacy.score,100)
+  assert.equal(legacy.sourceHints,true)
+  assert.match(card(legacy),/GUIDED/)
+  assert.match(card(await grade(solved(),offline)),/NO SOURCE HINTS/)
+  const dir = mkdtempSync(join(tmpdir(),'afterlife-'))
+  t.after(()=>rmSync(dir,{recursive:true,force:true}))
+  const oldFile = join(dir,'old.json')
+  const newFile = join(dir,'new.json')
+  writeFileSync(oldFile,JSON.stringify(guided))
+  writeFileSync(newFile,JSON.stringify(solved()))
+  assert.equal(run(['check',newFile,newFile]).status,0)
+  const mixed = run(['check',oldFile,newFile])
+  assert.equal(mixed.status,1)
+  assert.match(mixed.stderr,/source hints/)
+  assert.throws(()=>validate({...guided,sourceHints:'false'}),/boolean/)
+})
+
+test('credit alternative records only for the supported pair without hints', async () => {
+  const report = solved()
+  const leads = report.cases.flatMap(c => c.leads)
+  for (const [i,record] of records.entries()) {
+    for (const source of record.additionalSources ?? []) {
+      leads[i].source = source
+      assert.equal((await grade(report,offline)).score,100)
+      const legacy = await grade({...report,sourceHints:true},offline)
+      assert.equal(legacy.results[i].points,4)
+    }
+  }
+  leads[11].b = 'The Deleted City'
+  assert.equal((await grade(report,offline)).score,100)
+  leads[11].source = records[11].titleSource
+  assert.equal((await grade(report,offline)).results[11].points,4)
+  leads[9].source = records[8].additionalSources[0]
+  assert.equal((await grade(report,offline)).results[9].points,4)
+})
+
+test('honor the documented precision of the cited record without a general rounding tolerance', async () => {
+  const report = solved()
+  const row = report.cases[1].leads[0]
+  Object.assign(row,records[4].rounded)
+  assert.equal((await grade(report,offline)).score,100)
+  assert.equal((await grade({...report,sourceHints:true},offline)).results[4].points,0)
+  row.b = '7.8'
+  assert.equal((await grade(report,offline)).results[4].points,4)
+  row.b = '8'
+  row.source = records[4].source
+  assert.equal((await grade(report,offline)).results[4].points,0)
+  row.source = 'https://example.org'
+  assert.equal((await grade(report,offline)).results[4].points,0)
 })
