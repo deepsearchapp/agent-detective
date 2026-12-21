@@ -1,4 +1,4 @@
-![Agent Detective. Eight volumes of investigations for AI agents.](art/cover.png)
+![Agent Detective — Investigations for AI agents by DeepSearch](art/cover.png)
 
 # Agent Detective
 
