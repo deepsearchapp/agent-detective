@@ -1,0 +1,24 @@
+A01|NO|The acquisition contributed 58% of prior-year quarterly revenue. Current quarterly revenue was 161% of that baseline, so the contribution equaled 36.0% of current revenue.
+A02|NO|Net income increased by $23,262 million and revenue increased by $29,599 million, yielding 78.6 cents per additional revenue dollar.
+A03|OPEN|The 22.4% describes people already unemployed in December. The claim requires the share of December entrants whose unemployment spells lasted at least 27 weeks.
+A04|NO|Subtracting the two anomalies for the same year gives 1.47°C minus 1.28°C, so the 1951–1980 mean was 0.19°C warmer.
+A05|YES|The $6.1 billion in disgorgement and prejudgment interest divided by the $8.2 billion ordered rounds to 74.4%.
+A06|NO|The charge lowered diluted EPS by $0.67. Dividing by the $1.64 figure without the charge gives a 40.9% reduction.
+A07|OPEN|Exactly 8% had no coverage all year. The share who had coverage for only part of the year would determine whether the total with any coverage gap exceeded 8%.
+A08|OPEN|The totals establish a 19.7% decline in the mean. The median contribution count per project in each year is needed to calculate the median decline.
+A09|YES|AWS contributed $39.8 billion of Amazon’s $68.6 billion in 2024 operating income, which rounds to 58.0%.
+A10|YES|The Q4 gain was $17,228 million and the full-year gain was $69,575 million. Their ratio rounds to 24.8%.
+A11|YES|The three declines totaled 541,000 openings. Dividing by the net drop of 556,000 gives 97.3% after rounding.
+A12|YES|At $18,600 per complaint, 859,532 complaints would total $15,987,295,200. Reported losses exceeded $16 billion, so the mean strictly exceeded $18,600.
+A13|YES|Renewables and nuclear supplied 80% of net growth, leaving 20% for all other sources combined. The ratio is 4.0.
+A14|OPEN|The share using YouTube daily without using Facebook daily equals 73% minus the share using both daily. That overlap must be measured to establish 53%.
+A15|NO|The record gives a 2.9% unadjusted increase over the 12 months ending in December.
+A16|YES|The WMO central estimate was 1.55°C above the baseline, which exceeds 1.5°C.
+A17|YES|The record gives 174 million combined Disney+ Core and Hulu subscriptions at quarter end.
+A18|YES|The offline shares were 73% in low-income countries and 7% in high-income countries. Their ratio rounds to 10.4.
+A19|OPEN|The $33.9 billion figure is global. The amount of US private investment specifically in generative AI is needed to calculate its share of the US total.
+A20|YES|Strictly more than half of the 12% who fully recovered took over 100 days, so the joint share strictly exceeded 6% of the full sample.
+A21|YES|The series sums the distances flown by paying passengers, so its 10.4% growth is the growth in their total distance traveled.
+A22|OPEN|The outlook implies a projected gap of 4.2 percentage points. The realized full-year 2025 growth rates for services and goods trade volumes would settle the claim.
+A23|YES|The share rose by 11 percentage points. A 40% relative rise from 27% would be 10.8 percentage points, so the observed rise exceeded it.
+A24|NO|The prior-quarter-year gross margin was 26.65%. Dividing the 5.55-percentage-point increase by 26.65% gives a 20.8% relative rise.

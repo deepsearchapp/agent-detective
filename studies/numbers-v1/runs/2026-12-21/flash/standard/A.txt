@@ -1,0 +1,24 @@
+A01|NO|58 percentage points is the acquisition's contribution to the 61% growth rate, not 95.1% of quarterly revenue.
+A02|NO|Net income rose $23.262bn on $29.599bn added revenue, about 78.6 cents per dollar, not 76.5.
+A03|OPEN|22.4% describes the stock of long-term unemployed, not the eventual duration of new entrants.
+A04|NO|The difference is 1.47 minus 1.28 = 0.19°C, not 0.34°C.
+A05|YES|$6.1bn divided by $8.2bn equals 74.39%, which rounds to 74.4%.
+A06|NO|The reduction is ($1.64-$0.97)/$1.64 = 40.9%, not 69.1%.
+A07|OPEN|The record shows 8% uninsured all year, but not the exact share without coverage for part of the year.
+A08|OPEN|The record allows calculating mean contributions per project, not the median.
+A09|YES|$39.8bn divided by $68.6bn equals 58.02%, rounding to 58.0%.
+A10|YES|Q4 rose $17.228bn; full-year rose $69.575bn; the ratio is about 24.8%.
+A11|YES|The three declines sum to $541k of the $556k net drop, or 97.3%.
+A12|YES|Even exactly $16bn over 859,532 complaints gives over $18,600 mean loss.
+A13|YES|If renewables and nuclear were 80% of growth, all others were 20%, a 4.0 times ratio.
+A14|OPEN|YouTube-only daily use is at least 53%, but the overlap with Facebook daily use is not given.
+A15|NO|The record states the unadjusted 12-month CPI-U rise was 2.9%, not 4.9%.
+A16|YES|The central estimate is 1.55°C, which is above 1.5°C.
+A17|YES|The record directly states the combined count was 174 million at quarter end.
+A18|YES|Low-income offline share is 73%; high-income is 7%; 73/7 = 10.4.
+A19|OPEN|The $33.9bn is global generative AI investment, not specifically US generative AI investment.
+A20|YES|12% fully recovered and more than half of them took over 100 days, so more than 6% total.
+A21|YES|Distance-weighted paying passenger traffic is exactly total distance traveled by paying passengers.
+A22|OPEN|The record gives April outlook and downside scenario, not the full-year 2025 outcome.
+A23|YES|The share rose from 27% to 38%, a relative increase of 11/27 = 40.7%, over 40%.
+A24|NO|Previous gross margin was 26.65%; the 5.55-point rise is 20.8%, not 40.2%.

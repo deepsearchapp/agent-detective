@@ -1,0 +1,24 @@
+A01|NO|58 pp of 61% growth is 95.1% of growth, or about 36.0% of current revenue (58/161), not 95.1% of revenue.
+A02|NO|Net income rose (62,360−39,098)/(164,501−134,902)=$0.786 per revenue dollar, or 78.6 cents, not 76.5.
+A03|OPEN|Record gives long-term share of current unemployed, not future duration of December entrants; need cohort tracking of new entrants over 27+ weeks.
+A04|NO|Correct baseline offset is 1.47−1.28=0.19°C above 1850–1900, not 0.34°C.
+A05|YES|6.1/8.2=74.4%.
+A06|NO|Reduction is (1.64−0.97)/1.64=40.9%, not 69.1%.
+A07|OPEN|8% is uninsured all year; share with any coverage gap is 8% plus part-year uninsured among 92%. Need part-year uninsured share.
+A08|OPEN|Aggregate growth implies mean contributions per project fell about 19.7%, not median; need contribution distribution by project each year.
+A09|YES|39.8/68.6=58.0%.
+A10|YES|Q4 gain 17,228 is 17,228/69,575=24.8% of full-year gain.
+A11|YES|Named declines sum 225+180+136=541; 541/556=97.3%.
+A12|YES|At just over $16bn, 16bn/859,532 is about $18,615, above $18,600.
+A13|YES|80% of growth versus 20% for all others equals 4.0 times.
+A14|OPEN|Only marginals given; exact YouTube-only share depends on overlap of daily YouTube and Facebook use.
+A15|NO|Record states unadjusted 12-month CPI-U rise was 2.9%, not 4.9%.
+A16|YES|Central estimate 1.55°C is above 1.5°C.
+A17|YES|Record explicitly states the combined count ended at 174 million.
+A18|YES|Offline shares are 73% and 7%; 73/7=10.4.
+A19|OPEN|33.9bn is global generative AI investment, not US; need US private generative AI investment to compare with 109.1bn.
+A20|YES|12% times strictly more than half is strictly more than 6%.
+A21|YES|IATA passenger traffic is distance-weighted paying-passenger travel, and it grew 10.4%.
+A22|OPEN|Record gives April outlook and scenario, not actual full-year 2025 outcome; need actual goods and services volume growth.
+A23|YES|Relative increase is (38−27)/27=40.7%, above 40%.
+A24|NO|Prior margin was 26.65%; relative rise is 5.55/26.65=20.8%, not 40.2%.

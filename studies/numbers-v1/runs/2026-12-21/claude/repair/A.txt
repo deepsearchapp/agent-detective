@@ -1,0 +1,24 @@
+A01|NO|58 of 61 growth points is 95.1% of the growth, not of revenue. With prior-year revenue at 100, the quarter is 161, so the acquisition contributed 58/161 = 36.0% of revenue.
+A02|NO|Net income rose 23,262 on additional revenue of 29,599, or 78.6 cents per dollar. The 76.5 cents figure matches income from operations (22,629/29,599).
+A03|OPEN|22.4% describes people already unemployed in December, not new entrants. Missing: a follow-up of December's entrants measuring the share still unemployed after at least 27 weeks.
+A04|NO|The difference is 1.47 − 1.28 = 0.19°C. The 0.34 figure is that same gap expressed in °F (0.19 × 1.8).
+A05|YES|6.1/8.2 = 74.4%, and both figures are amounts ordered. The $345m distributed is a separate measure and does not affect this share.
+A06|NO|The reduction is (1.64 − 0.97)/1.64 = 40.9%. The 69.1% figure wrongly divides the $0.67 difference by $0.97.
+A07|OPEN|8% had no coverage all year, so at least 8% had some gap. Missing: the share of people insured for only part of the year.
+A08|OPEN|1.59/1.98 gives a 19.7% fall in the mean, which does not determine the median. Missing: the distribution of contributions per project, or its median, in each year.
+A09|YES|39.8/68.6 = 58.0%, using AWS and total operating income for 2024.
+A10|YES|The Q4 increase was 17,228 and the full-year increase was 69,575; 17,228/69,575 = 24.8%.
+A11|YES|225,000 + 180,000 + 136,000 = 541,000, and 541,000/556,000 = 97.3%. The claim compares sizes, so offsetting changes elsewhere do not matter.
+A12|YES|Losses exceeded $16bn, so the mean exceeded $16bn/859,532, about $18,615, which is above $18,600. Zero-loss complaints are included in the denominator.
+A13|YES|Renewables and nuclear supplied 80% of net growth, leaving 20% for all other sources combined; 80/20 = 4.0.
+A14|OPEN|YouTube-only daily use could be anywhere from 53% to 73%; exactly 53% requires every daily Facebook user to use YouTube daily. Missing: the share using both daily.
+A15|NO|The record gives the unadjusted 12-month increase directly as 2.9%, not 4.9%.
+A16|YES|The central estimate is 1.55°C, above 1.5°C. The ±0.13°C uncertainty affects confidence in the true value, not where the central estimate lies.
+A17|YES|The record states 174 million Disney+ Core and Hulu subscriptions combined at the end of the quarter.
+A18|YES|Offline shares are 100 − 27 = 73% and 100 − 93 = 7%; 73/7 = 10.4.
+A19|OPEN|33.9/109.1 = 31.1% divides global generative AI by US total AI investment, so it holds only if virtually all of it was US investment. Missing: US private generative AI investment.
+A20|YES|Strictly more than half of the 12% that fully recovered took over 100 days, so the share exceeds 6% of the full sample.
+A21|YES|Paying passengers weighted by distance flown is their total distance traveled, and that series grew 10.4% in 2024.
+A22|OPEN|4.0 − (−0.2) = 4.2 points is the projected gap, not the outcome. Missing: actual full-year 2025 growth in goods and services trade volumes.
+A23|YES|38/27 − 1 = 40.7%, which is above 40%. Both percentages are shares of consumers reporting fraud.
+A24|NO|The prior margin was 32.2 − 5.55 = 26.65%, so the relative rise was 5.55/26.65 = 20.8%. The 40.2% figure matches implied gross profit growth (1.16 × 32.2/26.65).

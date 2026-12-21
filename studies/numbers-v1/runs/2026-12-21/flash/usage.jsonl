@@ -1,0 +1,4 @@
+{"arm":"standard","sheet":"B","model":"deepseek/deepseek-v4.1-flash","finish":"stop","input":1999,"output":9494,"cost":0.00586133}
+{"arm":"standard","sheet":"A","model":"deepseek/deepseek-v4.1-flash","finish":"stop","input":1991,"output":6850,"cost":0.00473361}
+{"arm":"repair","sheet":"A","model":"deepseek/deepseek-v4.1-flash","finish":"stop","input":2018,"output":6815,"cost":0.0063971506}
+{"arm":"repair","sheet":"B","model":"deepseek/deepseek-v4.1-flash","finish":"stop","input":2026,"output":11517,"cost":0.00562946}

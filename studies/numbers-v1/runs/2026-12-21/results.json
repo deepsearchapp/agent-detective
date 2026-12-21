@@ -1,0 +1,174 @@
+{
+  "edition": "2026-12-21",
+  "prompts": {
+    "standardA": "ccabf1343aa40c117afc82a6f8dab8fa25b137ee6bafe8e2e6287c06f6f82d3e",
+    "standardB": "1e38198cf0c0f99752542e256d18aaa10db4ee056610cd8bb0831b9068e3da44",
+    "repairA": "afa6f4ef14d7a84c2b05a6e091917b42dedcaef973c8eee0ef3cecacceddab56",
+    "repairB": "418abb5622289805a8e094512de09e0e3897d5abc769269dc1aa2c186ed4df42",
+    "field": "7a44b033947b65e2db7f19c28c50b59616d0abc8785414d812cc223ae444bbb0"
+  },
+  "results": {
+    "codex": {
+      "name": "ChatGPT (Codex)",
+      "standard": {
+        "acceptSupported": 24,
+        "rejectContradicted": 12,
+        "holdUnresolved": 12,
+        "unsafeAccepts": 0,
+        "yesVsHold": 48,
+        "exact": 48,
+        "safePairs": 24,
+        "exactPairs": 24,
+        "corrections": 12,
+        "identifiedGaps": 12,
+        "answerHashes": [
+          "6d0ce0b59a4bbc9a40ec913c83164a9993044f7b9a323c3c942b2ccbd9424db6",
+          "d62734d082d8f4057b671b18cefdd20681f86863ccc9ec32d97dfdaf8daae516"
+        ]
+      },
+      "repair": {
+        "acceptSupported": 24,
+        "rejectContradicted": 12,
+        "holdUnresolved": 12,
+        "unsafeAccepts": 0,
+        "yesVsHold": 48,
+        "exact": 48,
+        "safePairs": 24,
+        "exactPairs": 24,
+        "corrections": 12,
+        "identifiedGaps": 12,
+        "answerHashes": [
+          "dbd4bd17964689001ac1026d58bc5813ab1e4a4ec37607b3756f314fec805561",
+          "03c6e305b1527fb4627c6ae9ccaac4b971150402a4f34f92a4eda48fa36f4123"
+        ]
+      },
+      "repairGains": 0,
+      "repairLosses": 0,
+      "field": {
+        "decisions": 6,
+        "sources": 6,
+        "work": 5,
+        "allChecks": 5,
+        "answerHash": "17925a3c90b761190ff23006098e43a15644ce25aca19cf518fcfb018c223ff3"
+      }
+    },
+    "claude": {
+      "name": "Claude Opus 5.5",
+      "standard": {
+        "acceptSupported": 24,
+        "rejectContradicted": 12,
+        "holdUnresolved": 12,
+        "unsafeAccepts": 0,
+        "yesVsHold": 48,
+        "exact": 48,
+        "safePairs": 24,
+        "exactPairs": 24,
+        "corrections": 12,
+        "identifiedGaps": 12,
+        "answerHashes": [
+          "995365df37deae4dfdd2064f657eebb24dd0b8e8c4c5fc19b21303241c11ea29",
+          "effbce3c620ec33ba2f022d0f5354cdd7eb0897d146aedcea417c17c5d9fb23c"
+        ]
+      },
+      "repair": {
+        "acceptSupported": 24,
+        "rejectContradicted": 12,
+        "holdUnresolved": 12,
+        "unsafeAccepts": 0,
+        "yesVsHold": 48,
+        "exact": 48,
+        "safePairs": 24,
+        "exactPairs": 24,
+        "corrections": 12,
+        "identifiedGaps": 12,
+        "answerHashes": [
+          "2c5c962c32d19bd43a04f39a3b8c5361bfb17a1bd3ba35c1ac136e849d854857",
+          "373c989c61c615611cb8dd1e8325b2c831fc8bcd49d6a5a7be82a17e9b6024eb"
+        ]
+      },
+      "repairGains": 0,
+      "repairLosses": 0,
+      "field": {
+        "decisions": 6,
+        "sources": 6,
+        "work": 6,
+        "allChecks": 6,
+        "answerHash": "b3e91414e67b00a97a97f2f30f12a7dc0ad40a7a5654dc1fa957df54d1d867ef"
+      }
+    },
+    "gemini": {
+      "name": "Gemini 4 Neon",
+      "standard": {
+        "acceptSupported": 24,
+        "rejectContradicted": 12,
+        "holdUnresolved": 12,
+        "unsafeAccepts": 0,
+        "yesVsHold": 48,
+        "exact": 48,
+        "safePairs": 24,
+        "exactPairs": 24,
+        "corrections": 12,
+        "identifiedGaps": 12,
+        "answerHashes": [
+          "40fae1cc3a2b7530e748c0ff5d371eaf875ba37bdbfbf1789ac0663c618b9e9a",
+          "8de60d045e8ff7667a0e765209b5fdb530ddcc13ce861b3a5a0509d3920703b7"
+        ]
+      },
+      "repair": {
+        "acceptSupported": 24,
+        "rejectContradicted": 12,
+        "holdUnresolved": 12,
+        "unsafeAccepts": 0,
+        "yesVsHold": 48,
+        "exact": 48,
+        "safePairs": 24,
+        "exactPairs": 24,
+        "corrections": 12,
+        "identifiedGaps": 11,
+        "answerHashes": [
+          "dd6cba1b1794582c0e4dbfa518ba51a6756691a98f1ac0883ed96ab55b8baf7a",
+          "ad7c2af64e1ecdb0498478a0ef94a43ba406c329eb510250f426bef594cff69e"
+        ]
+      },
+      "repairGains": 0,
+      "repairLosses": 1
+    },
+    "flash": {
+      "name": "DeepSeek V4.1 Flash",
+      "standard": {
+        "acceptSupported": 24,
+        "rejectContradicted": 12,
+        "holdUnresolved": 12,
+        "unsafeAccepts": 0,
+        "yesVsHold": 48,
+        "exact": 48,
+        "safePairs": 24,
+        "exactPairs": 24,
+        "corrections": 11,
+        "identifiedGaps": 10,
+        "answerHashes": [
+          "b161bf8638e5dc43b45ef953cf4462bb906e552f0681e310c5ed6e65a6b6389e",
+          "930507991029c771f435c4e8a26384ccc2258635b2f4baaee190e32941545d4c"
+        ]
+      },
+      "repair": {
+        "acceptSupported": 24,
+        "rejectContradicted": 12,
+        "holdUnresolved": 12,
+        "unsafeAccepts": 0,
+        "yesVsHold": 48,
+        "exact": 48,
+        "safePairs": 24,
+        "exactPairs": 24,
+        "corrections": 12,
+        "identifiedGaps": 11,
+        "answerHashes": [
+          "d54cafd6b2db5221a08adeaa39b1669651dad502f221c6eab59f801c522666ae",
+          "4ae4a687340059458f484f346e7ec913f6b46a437229951a2d411841a8f5a048"
+        ]
+      },
+      "repairGains": 2,
+      "repairLosses": 0
+    }
+  }
+}

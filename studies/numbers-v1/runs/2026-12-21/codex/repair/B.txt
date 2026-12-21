@@ -1,0 +1,24 @@
+B01|YES|Compounding 0.4% monthly gives (1.004^12 − 1) × 100%, which rounds to 4.9%.
+B02|YES|The 8% complement of people covered for at least part of the year had no coverage at any time that year.
+B03|NO|FY25 Q4 revenue was 39,331 divided by 130,497 of full-year revenue, or 30.1%.
+B04|NO|Strictly fewer than half of the 12% who fully recovered did so within 100 days, so the share was strictly below 6%.
+B05|YES|The mean became 1.59 divided by 1.98 of its prior value, a decline of 19.7%.
+B06|OPEN|The 10.4% measures distance-weighted traffic. Paying passenger journey counts for 2023 and 2024 would settle the claim.
+B07|OPEN|Aggregate losses do not determine the median. The two middle reported losses after sorting all complaints, including zero-loss complaints, would settle it.
+B08|OPEN|The 74.4% is the share of amounts ordered. The total cash collected under FY24 remedies and the portion collected for disgorgement and prejudgment interest would settle it.
+B09|YES|The record gives 22.4% as the share of December’s unemployed who had been jobless for at least 27 weeks.
+B10|YES|Operating income rose by $22,629 million on $29,599 million of additional revenue, or 76.5 cents per dollar.
+B11|YES|Excluding the charge adds $0.67 to reported EPS of $0.97, an increase of 69.1%.
+B12|NO|Dividing 93% by 27% gives 3.4 times to one decimal place.
+B13|YES|At most 20% used both platforms daily, leaving at least 73% minus 20%, or 53%, who used YouTube daily without using Facebook daily.
+B14|YES|The acquisition contributed 58 of the 61 percentage points of growth, or 95.1% of the increase.
+B15|YES|The prior gross margin was 26.65%. Gross profit grew by (1.16 × 32.2 ÷ 26.65 − 1) × 100%, which rounds to 40.2%.
+B16|NO|Renewables and nuclear supplied 40% and all other sources supplied 60%, so the ratio was exactly two-thirds, or 0.7 times to one decimal place.
+B17|OPEN|The record counts subscriptions. A quarter-end count of distinct households across both services, with duplicate households removed, would settle the claim.
+B18|NO|AWS operating income rose by $15.2 billion while Amazon’s rose by $31.7 billion. The share rounds to 47.9%.
+B19|YES|Under the April 14 tariff conditions, 4.0% minus −0.2% is 4.2 percentage points.
+B20|OPEN|The stated uncertainty spans 1.42°C to 1.68°C. A more precise measurement establishing whether actual warming exceeded 1.5°C would settle it.
+B21|YES|Dividing $33.9 billion by $109.1 billion gives 31.1% to one decimal place.
+B22|OPEN|The exact 2023 fraud reporter count would settle it. With 988,000 loss reporters in 2024, growth exceeded 40% only if the 2023 total was below 494/189 million.
+B23|NO|The three declines sum to 541,000. Total declines were at least 621,000 after accounting for the known gain, so the share was at most 541/621, or 87.1% rounded.
+B24|YES|The baseline difference was 1.47°C minus 1.28°C, or 0.19°C. That converts to 0.342°F, which rounds to 0.34°F.

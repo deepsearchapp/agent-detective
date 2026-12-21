@@ -1,0 +1,24 @@
+B01|YES|Compounding 0.4% monthly gives 1.004^12 − 1, which rounds to 4.9%.
+B02|YES|The remaining 8% had no coverage at any time during the year.
+B03|NO|FY25 fourth-quarter revenue was 39,331 out of 130,497 million dollars, which rounds to 30.1%.
+B04|NO|More than half of the recovered 12% took over 100 days, leaving strictly less than 6% of the full sample recovered within 100 days.
+B05|YES|The mean became 1.59 divided by 1.98 times its prior value, a decrease of 19.7%.
+B06|OPEN|Distance-weighted traffic can grow by 10.4% with different changes in journey count, depending on average distance flown.
+B07|OPEN|A small number of large losses could drive the aggregate above $16 billion even if the median were below $18,600.
+B08|OPEN|The record gives the breakdown of amounts ordered and the total distributed. It leaves the cash collected by remedy type unknown.
+B09|YES|The record directly gives 22.4% as the share of unemployed people who had been jobless for at least 27 weeks.
+B10|YES|Operating income rose by $22,629 million on $29,599 million of additional revenue, or 76.5 cents per dollar after rounding.
+B11|YES|The $0.67 increase divided by reported EPS of $0.97 rounds to 69.1%.
+B12|NO|Dividing 93% by 27% gives 3.4 times after rounding.
+B13|YES|At most 20% could have used both daily, so at least 73% minus 20%, or 53%, used YouTube daily without using Facebook daily.
+B14|YES|The acquisition contributed 58 of the 61 percentage points of growth, or 95.1% of the increase after rounding.
+B15|YES|The prior gross margin was 26.65%. Multiplying the revenue factor of 1.16 by the margin ratio of 32.2 to 26.65 gives gross profit growth of 40.2% after rounding.
+B16|NO|Renewables and nuclear supplied 40% of annual generation, and all other sources supplied 60%. Their ratio rounds to 0.7 times.
+B17|OPEN|The 174 million figure counts subscriptions. The record leaves open whether some households held more than one.
+B18|NO|AWS operating income rose by $15.2 billion out of Amazon’s $31.7 billion increase, or 47.9% after rounding.
+B19|YES|Under the April current-conditions forecast, subtracting −0.2% goods growth from 4.0% services growth gives a gap of 4.2 percentage points.
+B20|OPEN|The stated uncertainty spans 1.42°C to 1.68°C of warming, allowing values on either side of 1.5°C.
+B21|YES|Dividing $33.9 billion by $109.1 billion gives 31.1% after rounding.
+B22|OPEN|Equal report volumes imply a 40.7% increase, but a 2023 volume just 1% above 2024 would put the increase below 40%. The record allows both.
+B23|NO|Total declines were at least 621,000 because they offset at least 65,000 gains. The three named declines totaled 541,000, at most 87.1% after rounding.
+B24|YES|Subtracting the two anomalies gives a baseline difference of 0.19°C. The 1951–1980 mean was therefore 0.342°F warmer, which rounds to 0.34°F.

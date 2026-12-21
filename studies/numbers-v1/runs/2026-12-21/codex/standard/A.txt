@@ -1,0 +1,24 @@
+A01|NO|Using prior-year revenue as the base, the acquisition contributed 58 units out of 161 units of current-quarter revenue, or 36.0%.
+A02|NO|Net income rose $23,262 million on $29,599 million of additional revenue, or 78.6 cents per dollar.
+A03|OPEN|The 22.4% describes people already unemployed in December. The record does not track how long people entering unemployment that month stayed unemployed.
+A04|NO|Subtracting the two anomalies gives a baseline difference of 0.19°C.
+A05|YES|Disgorgement and prejudgment interest represented $6.1 billion of the $8.2 billion ordered, or 74.4%.
+A06|NO|The charge reduced EPS by $0.67 from $1.64, a 40.9% reduction.
+A07|OPEN|Eight percent lacked coverage all year. The record leaves open how many people with some coverage also experienced a gap.
+A08|OPEN|The totals establish a 19.7% decline in the mean. The median depends on how contributions were distributed across projects.
+A09|YES|AWS contributed $39.8 billion of Amazon’s $68.6 billion in 2024 operating income, or 58.0%.
+A10|YES|Q4 revenue increased by $17,228 million, which was 24.8% of the $69,575 million full-year gain.
+A11|YES|The three declines totaled 541,000 openings, or 97.3% of the 556,000 net drop.
+A12|YES|At $18,600 per complaint, total losses would be $15,987,295,200. Reported losses exceeded $16 billion, so the mean was strictly higher.
+A13|YES|Renewables and nuclear supplied 80% of the net increase, leaving 20% for all other sources. The ratio is 4.0.
+A14|OPEN|The share would be 53% if all daily Facebook users also used YouTube daily. The record gives no overlap.
+A15|NO|The record gives a 2.9% unadjusted increase over the 12 months ending in December.
+A16|YES|The WMO’s central estimate was 1.55°C above the 1850–1900 baseline, which exceeds 1.5°C.
+A17|YES|Disney reported 174 million combined Disney+ Core and Hulu subscriptions at quarter end.
+A18|YES|The offline shares were 73% in low-income countries and 7% in high-income countries. Their ratio rounds to 10.4.
+A19|OPEN|The global generative AI total allows a US share that rounds to 31.1%, but the record does not give the US generative AI amount.
+A20|YES|Strictly more than half of the 12% who fully recovered took over 100 days, so they represented more than 6% of the full sample.
+A21|YES|Weighting paying passengers by distance flown measures their total distance traveled. That series grew 10.4%.
+A22|OPEN|The 4.2-percentage-point gap comes from the April outlook. The record gives no actual full-year outcome.
+A23|YES|The relative increase was 11 divided by 27, which exceeds 40%.
+A24|NO|The previous gross margin was 26.65%. The 5.55-percentage-point increase was 20.8% relative to that margin.

@@ -1,0 +1,24 @@
+B01|YES|1.004 raised to the 12th power is about 1.0491, a 4.9% compound increase. The claim correctly uses the seasonally adjusted monthly figure and is explicitly hypothetical.
+B02|YES|Uninsured means no coverage at any time in the year, the exact complement of having coverage for at least part of it. 100% − 92% = 8%.
+B03|NO|39,331 / 130,497 is about 30.1%, not 24.8%.
+B04|NO|Strictly more than half of the 12% took over 100 days, so strictly less than 6% of the full sample recovered within 100 days.
+B05|YES|1.59 / 1.98 is about 0.803, so mean contributions per project fell about 19.7% under the stated convention.
+B06|OPEN|The 10.4% growth is distance-weighted traffic. Journey counts could have grown at the same or a different rate, depending on average trip length, which is not given.
+B07|OPEN|Total losses over complaints give a mean above roughly $18,600. The record gives no distribution, so the median is not established or excluded.
+B08|OPEN|74.4% is the share of remedies ordered (6.1 / 8.2). The record does not give cash collected or its composition; the $345m is distributions to investors.
+B09|YES|The record states directly that people jobless for at least 27 weeks were 22.4% of the unemployed in December 2024.
+B10|YES|Operating income rose 22,629 and revenue rose 29,599. The ratio is about 0.7645, or 76.5 cents per additional revenue dollar.
+B11|YES|1.64 / 0.97 is about 1.691, so the figure excluding the charge is 69.1% above reported diluted EPS.
+B12|NO|93 / 27 is about 3.4 times, not 10.4 times.
+B13|YES|At most 20% used both daily, so at least 73% − 20% = 53% used YouTube daily without Facebook daily.
+B14|YES|58 of the 61 percentage points of growth came from the acquisition. 58 / 61 is about 95.1% of the increase.
+B15|YES|Prior-year margin was 32.2% − 5.55 points = 26.65%. Gross profit growth is 1.16 × 32.2 / 26.65 − 1, about 40.2%.
+B16|NO|They supplied 40% of generation against 60% from all other sources, a ratio of about 0.67. The 4.0 ratio (80 / 20) describes growth, not annual totals.
+B17|OPEN|The 174 million counts combined subscriptions. One household may hold both services, but the record neither states the overlap nor gives a distinct household count.
+B18|NO|AWS rose 15.2 while the total rose 31.7, about 47.9% of the increase. 58.0% is AWS's share of 2024 operating income.
+B19|YES|Under the April 14 conditions, 4.0% − (−0.2%) = 4.2 percentage points. The −1.5% figure belongs to the separate downside scenario.
+B20|OPEN|The uncertainty range is 1.42°C to 1.68°C, which spans 1.5°C. The central estimate is above the threshold, but the actual value is not settled.
+B21|YES|33.9 / 109.1 is about 31.1%. The claim compares sizes only and does not say one amount is part of the other.
+B22|OPEN|The loss share rose about 40.7% (38 / 27). "Nearly the same" volume leaves the 2023 count inexact, and slightly more 2023 reporters would put growth at or below 40%.
+B23|NO|The named declines total 541,000. With at least 65,000 in gains, gross declines were at least 621,000, so the share is at most about 87.1%. 97.3% uses the net decline.
+B24|YES|The baselines differ by 1.47 − 1.28 = 0.19°C. Multiplying by 1.8 gives 0.342°F, which rounds to 0.34°F.

@@ -2,6 +2,10 @@
 
 # Agent Detective
 
+**[Can AI tell what a number measures?](studies/numbers-v1/README.md)**
+
+Four systems correctly classified every one of 48 claims with evidence supplied. Their explanations still included a reversed ratio, a rounded threshold and a wrong unit. [Run the test](studies/numbers-v1/PROTOCOL.md) or [inspect the 384 decisions](studies/numbers-v1/runs/2026-12-21/decisions.csv). This companion study is separate from the eight scored volumes.
+
 **Would you publish it?** A tip about Uber lands on your desk. You have one sentence and the public record. Decide what questions to ask and file a memo that an editor can check.
 
 *One Tip* gives the writer no leads or suggested sources. Every volume is worth 100 points. Built by [DeepSearch](https://deepsearch.app). MIT licensed. No API key, account or runtime dependencies.
@@ -24,7 +28,7 @@
 The coordinator needs **Node.js 22+** and Git. No install step. The unscoped npm package with this name is unrelated.
 
 ```sh
-git clone --depth 1 --branch v1.6.0 https://github.com/deepsearchapp/agent-detective.git
+git clone --depth 1 --branch v1.7.0 https://github.com/deepsearchapp/agent-detective.git
 cd agent-detective
 node src/cli.js start tip --json > report.json
 ```

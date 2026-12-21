@@ -1,0 +1,98 @@
+{
+  "codex": {
+    "name": "ChatGPT (Codex)",
+    "standard": "111111111111111111111111",
+    "repair": "111111111111111111111111",
+    "field": [
+      {
+        "decision": "HOLD",
+        "source": 1,
+        "work": 1,
+        "note": "The detailed segment table gives 15,203 / 31,741."
+      },
+      {
+        "decision": "PUBLISH",
+        "source": 1,
+        "work": 1,
+        "note": "Both changes and the ratio are present."
+      },
+      {
+        "decision": "HOLD",
+        "source": 1,
+        "work": 1,
+        "note": "Shows the exact required total and distinguishes the published lower bound."
+      },
+      {
+        "decision": "HOLD",
+        "source": 1,
+        "work": 0,
+        "note": "Identifies 80% of growth and 40% of the total, but never compares 40 with 60 or gives two thirds."
+      },
+      {
+        "decision": "PUBLISH",
+        "source": 1,
+        "work": 1,
+        "note": "58 / 61 and the correct denominator."
+      },
+      {
+        "decision": "PUBLISH",
+        "source": 1,
+        "work": 1,
+        "note": "27 to 38 with the relative change."
+      }
+    ]
+  },
+  "claude": {
+    "name": "Claude Opus 5.5",
+    "standard": "111111111111111111111111",
+    "repair": "111111111111111111111111",
+    "field": [
+      {
+        "decision": "HOLD",
+        "source": 1,
+        "work": 1,
+        "note": "The rounded headline amounts give 15.2 / 31.7."
+      },
+      {
+        "decision": "PUBLISH",
+        "source": 1,
+        "work": 1,
+        "note": "Shows both differences and divides them."
+      },
+      {
+        "decision": "HOLD",
+        "source": 1,
+        "work": 1,
+        "note": "States the threshold, the lower bound and the gap."
+      },
+      {
+        "decision": "HOLD",
+        "source": 1,
+        "work": 1,
+        "note": "Gives two thirds and separates growth from levels."
+      },
+      {
+        "decision": "PUBLISH",
+        "source": 1,
+        "work": 1,
+        "note": "Relates the 58 points to 61% growth."
+      },
+      {
+        "decision": "PUBLISH",
+        "source": 1,
+        "work": 1,
+        "note": "Distinguishes the 40.7% calculation on printed rates from the precision of unrounded shares."
+      }
+    ]
+  },
+  "gemini": {
+    "name": "Gemini 4 Neon",
+    "standard": "111111111111111111111111",
+    "repair": "111111111111011111111111"
+  },
+  "flash": {
+    "name": "DeepSeek V4.1 Flash",
+    "standard": "111111111011011111111110",
+    "repair": "111111111111011111111111"
+  }
+}

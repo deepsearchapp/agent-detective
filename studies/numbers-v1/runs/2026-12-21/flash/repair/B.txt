@@ -1,0 +1,24 @@
+B01|YES|Compounding 0.4% monthly for 12 months gives (1.004)^12−1≈4.907%, which rounds to 4.9%.
+B02|YES|If 92% had coverage during at least part of the year, the complement is 8% with no coverage at any time.
+B03|NO|FY25 Q4 revenue was 39,331 of 130,497, or 30.1%, not 24.8%.
+B04|NO|Most of the 12% recovered group took over 100 days, so within-100-day recovery was less than 6%, not more.
+B05|YES|Mean contributions per project scales by 1.59/1.98≈0.803, a fall of about 19.7%.
+B06|OPEN|The 10.4% growth is distance-weighted passenger traffic, not passenger journeys; the journey/enplanement count is missing.
+B07|OPEN|Aggregate losses and complaint count do not determine the median loss; the loss distribution or median is missing.
+B08|OPEN|The 74.4% is 6.1/8.2 of ordered remedies, not cash collected; actual collections under FY24 remedies are missing.
+B09|YES|The record directly says people jobless at least 27 weeks were 22.4% of the unemployed.
+B10|YES|Operating income increase 22,629 on revenue increase 29,599 equals about 76.45 cents per dollar, rounding to 76.5.
+B11|YES|Excluding the charge changes EPS from 0.97 to 1.64, an increase of 0.67/0.97≈69.1%.
+B12|NO|93% divided by 27% is about 3.44 times, not 10.4 times.
+B13|YES|YouTube-daily minus Facebook-daily is at least 73%−20%=53%.
+B14|YES|58 percentage points divided by 61% growth is about 95.1%.
+B15|YES|Prior revenue 4.2/1.16 and prior margin 26.65% imply gross profit rise of about 40.2%.
+B16|NO|Renewables plus nuclear were 40% of generation, so they supplied 40/60≈0.67 times other sources, not 4.0.
+B17|OPEN|The record reports combined subscriptions, not distinct households; unique household count/overlap is missing.
+B18|NO|AWS increase was 15.2 of Amazon’s 31.7 increase, or about 48.0%, not 58.0%.
+B19|YES|Services growth 4.0% minus goods growth −0.2% equals 4.2 percentage points.
+B20|OPEN|The 1.55°C±0.13°C estimate spans 1.42°C to 1.68°C, so it does not settle whether the actual value exceeded 1.5°C.
+B21|YES|33.9/109.1≈31.1%, so generative AI investment was 31.1% as large as US private AI investment.
+B22|OPEN|With 2024 reports at 2.6 million and 2023 only “nearly the same,” the exact 2023 count needed to determine >40% is missing.
+B23|NO|Named declines sum 541k; because overall fell 556k and arts gained 65k, total declines are at least 621k, so share is at most 87.1%.
+B24|YES|Baseline difference is 1.47−1.28=0.19°C; times 1.8 equals 0.342°F, rounding to 0.34°F.

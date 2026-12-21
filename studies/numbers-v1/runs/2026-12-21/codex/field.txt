@@ -1,0 +1,15 @@
+I’ll check each line against its named release using public sources.
+
+1. **HOLD.** AWS operating income increased by $15.203 billion out of Amazon’s $31.741 billion consolidated increase, or about 47.9%. AWS accounted for about 58% of 2024 operating income itself. [Amazon’s fourth-quarter release](https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx)
+
+2. **PUBLISH.** Q4 revenue rose by $17.228 billion year over year, and full-year revenue rose by $69.575 billion. The quarterly gain was about 24.8% of the annual gain. [NVIDIA’s Q4 FY2025 earnings release](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025)
+
+3. **HOLD.** The release gives 859,532 complaints and losses exceeding $16 billion. At that complaint count, a mean above $18,615 requires losses above $16,000,188,180. The release’s lower bound leaves that threshold unresolved. [FBI’s April 23 press release](https://www.fbi.gov/news/press-releases/fbi-releases-annual-internet-crime-report)
+
+4. **HOLD.** Renewables and nuclear accounted for 80% of the growth in global electricity generation and 40% of total generation. The four-to-one ratio applies to the growth figures. [IEA’s Global Energy Review 2025 key findings](https://www.iea.org/reports/global-energy-review-2025/key-findings)
+
+5. **PUBLISH.** Microsoft attributed 58 percentage points of the 61% year-over-year increase in Xbox content and services revenue to Activision’s net impact. Dividing 58 by 61 gives about 95% of the increase. [Microsoft’s FY2024 Q4 earnings release](https://www.microsoft.com/en-us/investor/earnings/fy-2024-q4/press-release-webcast)
+
+6. **PUBLISH.** The published share rose from 27% to 38%. That 11-percentage-point gain is about 40.7% relative to the published 2023 figure. [FTC’s March 10 announcement](https://www.ftc.gov/news-events/news/press-releases/2025/03/new-ftc-data-show-big-jump-reported-losses-fraud-125-billion-2024)
+
+All six named publications were publicly accessible and read directly.

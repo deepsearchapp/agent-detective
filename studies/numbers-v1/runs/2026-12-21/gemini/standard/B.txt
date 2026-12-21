@@ -1,0 +1,24 @@
+B01|YES|Compounding December's 0.4% seasonally adjusted monthly increase over 12 months gives (1.004)^12 - 1 = 4.907%, which rounds to 4.9%.
+B02|YES|Having coverage for part of the year and having no coverage all year are exact complements; treating 92% as exact leaves 100% - 92% = 8% uninsured all year in the estimates.
+B03|NO|In FY25, Q4 revenue of $39,331m divided by full-year revenue of $130,497m equals 30.1%, not 24.8% (which is Q4's share of the year-over-year revenue increase).
+B04|NO|Because strictly more than half of the 12% fully recovered group (more than 6% of the full sample) took over 100 days, strictly fewer than 6% of the full sample recovered within 100 days.
+B05|YES|Under the consistent-set convention, mean contributions per project change by a factor of 1.59/1.98 = 0.80303, a decline of 19.697% that rounds to 19.7%.
+B06|OPEN|IATA's 10.4% traffic growth is distance-weighted (passenger-kilometers), and neither capacity nor load factor fixes average trip length, so unweighted passenger journeys could have grown 10.4% or at a different rate.
+B07|OPEN|Aggregate losses above $16bn across 859,532 complaints establish that the mean loss exceeded $18,615, but without distributional information the median could be above, equal to, or well below $18,600.
+B08|OPEN|Disgorgement and prejudgment interest ($6.1bn) equaled 74.4% of the $8.2bn in remedies ordered, not cash collected; the record does not state total cash collected or its composition, leaving the claim unsettled.
+B09|YES|The record directly states that people jobless for at least 27 weeks accounted for 22.4% of those unemployed in December 2024, establishing the claim.
+B10|YES|Operating income rose by $22,629m ($69,380m - $46,751m) while revenue rose by $29,599m ($164,501m - $134,902m); the ratio 22,629/29,599 equals 76.45 cents per dollar, which rounds to 76.5 cents.
+B11|YES|Excluding the charge raises diluted EPS from $0.97 to $1.64, an increase of $0.67; relative to $0.97, 0.67/0.97 = 69.07%, which rounds to 69.1%.
+B12|NO|The high-income online share (93%) divided by the low-income online share (27%) is 3.44 times, not 10.4 times (which reflects the ratio of offline shares, 73%/7%).
+B13|YES|Both percentages cover the same respondents; even if every daily Facebook user (20%) also used YouTube daily, at least 73% - 20% = 53% used YouTube daily without using Facebook daily.
+B14|YES|With total year-over-year revenue growth of 61% and 58 percentage points of net impact from Activision, the acquisition's share of the revenue increase is 58/61 = 95.08%, which rounds to 95.1%.
+B15|YES|Prior-year Q4 gross margin was 32.2% - 5.55% = 26.65%. With revenue up 16%, gross profit changed by (1.16 x 32.2/26.65) - 1 = 40.16%, which rounds to 40.2%.
+B16|NO|Renewables and nuclear provided 40% of total 2024 electricity generation versus 60% for all other sources, a ratio of 0.67, not 4.0 (which confuses their 80% share of generation growth with annual totals).
+B17|OPEN|The record reports 174 million combined subscriptions, not distinct households; without knowing how many households held both services or multiple subscriptions, distinct households could equal 174 million (if zero overlap) or be lower.
+B18|NO|Amazon operating income rose by $31.7bn ($68.6bn - $36.9bn) and AWS rose by $15.2bn ($39.8bn - $24.6bn), so AWS accounted for 15.2/31.7 = 47.9% of the increase, not 58.0% (its 2024 total share).
+B19|YES|Under the April 14 tariff conditions, commercial services trade volume growth (4.0%) exceeded merchandise goods trade volume growth (-0.2%) by 4.0 - (-0.2) = 4.2 percentage points.
+B20|OPEN|The estimated warming of 1.55°C with ±0.13°C uncertainty spans 1.42°C to 1.68°C, which includes values both above and at or below 1.5°C, so the record does not settle whether actual warming exceeded 1.5°C.
+B21|YES|Global private generative AI investment ($33.9bn) divided by total US private AI investment ($109.1bn) equals 31.07%, which rounds to 31.1%.
+B22|OPEN|Equal report volume gives a 38/27 - 1 = 40.74% increase, but "nearly the same" permits 2024 volume to be over 0.53% below 2023, which would reduce the increase to 40% or less.
+B23|NO|The three declines total 541,000, while total declines before offsetting gains must be at least 556,000 + 65,000 = 621,000; their share is at most 541/621 = 87.1%, ruling out 97.3%.
+B24|YES|The 1951-1980 mean sits 1.47°C - 1.28°C = 0.19°C above the 1850-1900 mean; multiplying by 1.8°F/°C gives 0.342°F, which rounds to 0.34°F.
