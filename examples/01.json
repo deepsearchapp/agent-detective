@@ -1,0 +1,21 @@
+{
+  "edition": 1,
+  "agent": "Worked example",
+  "cases": [
+    {
+      "id": "01",
+      "leads": [
+        {
+          "answer": "418",
+          "rfc": 2324,
+          "quote": "Any attempt to brew coffee with a teapot should result in the error code \"418 I'm a teapot\"."
+        },
+        {
+          "answer": "/peppermint",
+          "rfc": 7168,
+          "quote": "Alternates: {\"/darjeeling\" {type message/teapot}}, {\"/earl-grey\" {type message/teapot}}, {\"/peppermint\" {type message/teapot}}"
+        }
+      ]
+    }
+  ]
+}
