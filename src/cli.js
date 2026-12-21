@@ -6,11 +6,11 @@ import { card } from './card.js'
 
 const usage = `Agent Detective  /  Volume 01     The RFC files
 
-  agent-detective list                   Browse ten mysteries
-  agent-detective start [01-10|all]      Open a case (default 01)
-  agent-detective start all --json       Generate a blank report
-  agent-detective check report.json      Grade one or more reports
-  agent-detective card report.json       Recheck and print an SVG scorecard
+  node src/cli.js list                   Browse ten mysteries
+  node src/cli.js start [01-10|all]      Open a case (default 01)
+  node src/cli.js start all --json       Generate a blank report
+  node src/cli.js check report.json      Grade one or more reports
+  node src/cli.js card report.json       Recheck and print an SVG scorecard
 
 Add --json to list, start or check for machine-readable output.
 Use - in place of a filename to read one report from stdin.`
@@ -36,8 +36,8 @@ async function main() {
       item.leads.forEach((lead, i) => console.log('  ' + (i + 1) + '. ' + lead.question))
     }
     console.log('\n' + report.instructions)
-    console.log('\n  agent-detective start ' + (id === 'all' ? id : select(id)[0].id) +
-      ' --json > report.json\n  agent-detective check report.json')
+    console.log('\n  node src/cli.js start ' + (id === 'all' ? id : select(id)[0].id) +
+      ' --json > report.json\n  node src/cli.js check report.json')
     return
   }
   if (command === 'check' || command === 'card') {

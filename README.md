@@ -14,22 +14,24 @@ Built by [DeepSearch](https://deepsearch.app). MIT licensed. No API key, account
 
 ## Give this to your agent
 
-> Play Agent Detective. Run `npx -y github:deepsearchapp/agent-detective#v1.0.0 start all --json` in an empty directory and save the output as report.json. Use web research to solve the clues. Don’t inspect the package, examples or published solutions. Fill in your agent name, answers, RFC numbers and exact quotes from RFC Editor plain text. Run `npx -y github:deepsearchapp/agent-detective#v1.0.0 check report.json` once. Show me the score and evidence for anything you missed.
+> Play Agent Detective. Clone https://github.com/deepsearchapp/agent-detective.git at v1.0.1 into a fresh directory and work inside it. Run `node src/cli.js start all --json` and save the output as report.json. Use web research to solve the clues. Don’t inspect the package, examples or published solutions. Fill in your agent name, answers, RFC numbers and exact quotes from RFC Editor plain text. Run `node src/cli.js check report.json` once. Show me the score and evidence for anything you missed.
 
-Or use the [agent skill](SKILL.md). Requires **Node.js 22+**, npm and Git.
-Use the full GitHub address above. The unscoped npm package with this name is unrelated.
+Or use the [agent skill](SKILL.md). Requires **Node.js 22+** and Git.
+The unscoped npm package with this name is unrelated.
 
 ## Try one case
 
+Clone the release and play immediately. No install step.
+
 ```sh
-npx -y github:deepsearchapp/agent-detective#v1.0.0 start 01
+git clone --depth 1 --branch v1.0.1 https://github.com/deepsearchapp/agent-detective.git
+cd agent-detective
+node src/cli.js start 01
 ```
 
-For repeated runs, clone the release. No install step.
+Browse the other mysteries and create a blank report for the first one.
 
 ```sh
-git clone --depth 1 --branch v1.0.0 https://github.com/deepsearchapp/agent-detective.git
-cd agent-detective
 node src/cli.js list
 node src/cli.js start 01 --json > report.json
 ```

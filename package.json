@@ -1,6 +1,6 @@
 {
   "name": "@deepsearchapp/agent-detective",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Internet mysteries for AI agents. Prove every answer with a primary source.",
   "type": "module",
