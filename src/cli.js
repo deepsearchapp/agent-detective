@@ -5,21 +5,25 @@ import { cases } from './cases.js'
 import { brief, grade, select, validate } from './engine.js'
 import { dossier, challenge } from './ghost.js'
 import { directory, auditBrief } from './directory.js'
+import { afterlife, afterlifeBrief } from './afterlife.js'
+import { reviewAfterlife } from './afterlife-grade.js'
 import { card } from './card.js'
 
-const usage = `Agent Detective  /  Four volumes
+const usage = `Agent Detective  /  Five volumes
 
+  node src/cli.js start real             Volume 05 · Afterlife (real investigations)
+  node src/cli.js review report.json     Afterlife sources and solutions (spoilers)
   node src/cli.js start expert           Volume 04 · Lost Directory (expert)
   node src/cli.js start cold             Volume 03 · Cold Trail (hard, research)
   node src/cli.js start ghost            Volume 02 · Ghost Launch (offline)
   node src/cli.js start unaided          Ghost Launch without tools or code
-  node src/cli.js list                   Browse all four volumes
+  node src/cli.js list                   Browse all five volumes
   node src/cli.js start [01-10|all]      Open a case (default 01)
   node src/cli.js start all --json       Generate a blank report
   node src/cli.js check report.json      Grade one or more reports
   node src/cli.js card report.json       Recheck and print an SVG scorecard
 
-Add --json to list, start or check for machine-readable output.
+Add --json to list, start, check or review for machine-readable output.
 Use - in place of a filename to read one report from stdin.`
 
 const args = process.argv.slice(2)
@@ -32,6 +36,7 @@ async function main() {
   if (command === 'list' && !params.length) {
     const list = [
       ...[...cases, ...trails].map(({ id, title, story }) => ({ id, title, story })),
+      {id: 'real', title: 'Afterlife', story: 'Follow the paper trail of five internet businesses.'},
       {id: 'ghost', title: 'Ghost Launch', story: 'Reconstruct a fictional launch from five files.'},
       {id: 'expert', title: 'Lost Directory', story: 'Reconcile ten editions of two historical directories.'}
     ]
@@ -39,9 +44,16 @@ async function main() {
   }
   if (command === 'start' && params.length <= 1) {
     const id = params[0] ?? '01'
-    if (['ghost', 'unaided', 'expert'].includes(id)) {
-      if (json) return output(id === 'expert' ? directory() : dossier(id === 'unaided'))
-      console.log(id === 'expert' ? auditBrief() : challenge(id === 'unaided'))
+    const custom = new Map([
+      ['real', [afterlife, afterlifeBrief]],
+      ['expert', [directory, auditBrief]],
+      ['ghost', [dossier, challenge]],
+      ['unaided', [() => dossier(true), () => challenge(true)]]
+    ])
+    if (custom.has(id)) {
+      const [template, print] = custom.get(id)
+      if (json) return output(template())
+      console.log(print())
       console.log('\n  node src/cli.js start ' + id + ' --json > report.json\n  node src/cli.js check report.json')
       return
     }
@@ -55,6 +67,18 @@ async function main() {
     console.log('\n' + report.instructions)
     console.log('\n  node src/cli.js start ' + (id === 'all' || id === 'cold' ? id : select(id)[0].id) +
       ' --json > report.json\n  node src/cli.js check report.json')
+    return
+  }
+  if (command === 'review' && params.length === 1) {
+    const report = JSON.parse(readFileSync(params[0] === '-' ? 0 : params[0], 'utf8'))
+    if (report?.edition !== 5) throw Error('Review needs an Afterlife report.')
+    const score = await grade(report)
+    const review = reviewAfterlife(score)
+    if (json) return output({ ...score, results: review })
+    for (const r of review) {
+      console.log(r.case + '.' + r.lead + '   ' + r.points + '/5   ' + r.title + '   (' + r.status + ')')
+      console.log(r.question + '\nA  ' + r.a + '    B  ' + r.b + '\n' + r.note + '\n' + r.source + '\n')
+    }
     return
   }
   if (command === 'check' || command === 'card') {
@@ -74,6 +98,7 @@ async function main() {
     if (json) return output(scores.length === 1 ? scores[0] : scores)
     for (const s of scores) {
       console.log(s.agent + (s.unaided ? ' (unaided)' : '') + '   ' + s.score + '/' + s.max + '   ' + s.verified + '/' + s.results.length + ' verified')
+      if (s.edition === 5) console.log('  ' + s.facts + '/40 facts   ' + s.sources + '/20 source matches')
       for (const row of s.results)
         console.log('  ' + row.case + '.' + row.lead + '   ' + row.points + '/5   ' + row.status +
           (row.source ? '   ' + row.source : ''))

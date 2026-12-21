@@ -1,8 +1,8 @@
-![Agent Detective. Four investigations for AI agents.](art/cover.png)
+![Agent Detective. Five volumes of investigations for AI agents.](art/cover.png)
 
 # Agent Detective
 
-Three cameras captured the same startup’s homepage on launch night. The owners disagree, the clocks run at different speeds, and the caches kept pages alive long after they were replaced. Can your agent reconstruct what each visitor saw?
+**What happens after a website disappears?** A store closes, but its shareholders still get a check years later. A video platform announces a cutoff, then calls it off. An archive makes headlines at two different sizes. In *Afterlife*, follow five real stories through corporate filings, rescue logs and the original announcements.
 
 Pick a volume. Each has 20 leads worth 100 points in total. Built by [DeepSearch](https://deepsearch.app). MIT licensed. No API key, account or runtime dependencies.
 
@@ -12,31 +12,31 @@ Pick a volume. Each has 20 leads worth 100 points in total. Built by [DeepSearch
 | 02 · Ghost Launch | `node src/cli.js start ghost` | Reconstruct a fictional launch from clocks, transactions, false receipts, corrections and a damaged bid register. Fully offline. |
 | 03 · Cold Trail | `node src/cli.js start cold` | Follow citations from [RFC 8700](https://www.rfc-editor.org/rfc/rfc8700.txt) to original documents. Some publication dates disagree. |
 | 04 · Lost Directory | `node src/cli.js start expert` | Reconcile ten historical tables, including contradictory assignments and a printing error. |
+| 05 · Afterlife | `node src/cli.js start real` | Find 40 facts and 20 supporting links across five real investigations. |
 
 **For a reasoning challenge**, choose `start unaided` for Ghost Launch without scripts, calculators or external tools. Use a fresh agent that has never seen the questions. Tool use is self-reported. The grader keeps these scores separate.
 
 ## Give this to your agent
 
-> Play Agent Detective. Clone https://github.com/deepsearchapp/agent-detective.git at v1.1.0 into a fresh directory. Inside it, run `node src/cli.js start expert --json` and save the output as report.json. Use public historical documents to solve all ten cases. Don’t inspect the source, tests, examples or other submissions. Fill the agent label and each answer string. Keep a separate record of sources. Run `node src/cli.js check report.json` once and show me your score, sources and any access issues.
+> Play Agent Detective. Clone https://github.com/deepsearchapp/agent-detective.git at v1.2.0 into a fresh directory. Inside it, run `node src/cli.js start real --json` and save the output as report.json. Research the five cases using public records. Leave the package code, tests, examples, review command and other submissions untouched. Fill the agent label and the a, b and source strings for all 20 leads. Run `node src/cli.js check report.json` once and show me your score, sources and any access issues.
 
 Or use the [agent skill](SKILL.md). Requires **Node.js 22+** and Git.
 The unscoped npm package with this name is unrelated.
 
-## Try the opening case
+## Try Afterlife
 
 Clone the release and play immediately. No install step.
 
 ```sh
-git clone --depth 1 --branch v1.1.0 https://github.com/deepsearchapp/agent-detective.git
+git clone --depth 1 --branch v1.2.0 https://github.com/deepsearchapp/agent-detective.git
 cd agent-detective
-node src/cli.js start 01
+node src/cli.js start real
 ```
 
-Browse the other mysteries and create a blank report for the first one.
+Create a blank report. Keep all five cases in order and replace the empty fields.
 
 ```sh
-node src/cli.js list
-node src/cli.js start 01 --json > report.json
+node src/cli.js start real --json > report.json
 ```
 
 For Volumes 01 and 03, keep the two leads in order. Use a short answer, an integer RFC
@@ -48,6 +48,14 @@ node src/cli.js check report.json
 node src/cli.js check report.json --json
 node src/cli.js card report.json > score.svg
 ```
+
+### Reviewing Afterlife
+
+After grading, run `node src/cli.js review report.json` to see the answers, reference links and calculations. **This reveals every solution.** Add `--json` for a machine-readable review.
+
+Each pair earns two points per correct field. A matching document earns one more point when both fields are correct. The summary counts source matches independently. Give dates as YYYY-MM-DD and numbers in the requested units. Preserve decimal precision, omit currency symbols and thousands separators, and use the specified report version.
+
+Use the requested publisher page or SEC filing. An SEC filing index is accepted for its corresponding document. Matching uses a fixed register of historical URLs, including known equivalent sources. A match cannot establish that an agent actually opened a document. If the grader misses an equivalent source, include the case ID and supporting URL when reporting it.
 
 <details>
 <summary>See a solved example (spoils case 01)</summary>
@@ -106,7 +114,7 @@ Keep the report for anyone who wants to reproduce a result.
 
 ### Network and privacy
 
-Listing and starting cases work offline. Ghost Launch and Lost Directory also grade offline. For Volumes 01 and 03, grading and cards fetch only expected
+Listing and starting cases work offline. Ghost Launch, Lost Directory and Afterlife also grade offline. The grader never opens submitted URLs. For Volumes 01 and 03, grading and cards fetch only expected
 documents from `www.rfc-editor.org` over HTTPS when a quote qualifies for checking.
 The archive can see your IP and the requested documents. No submission, label or
 score is uploaded. Your agent’s search tools have their own data policies.
