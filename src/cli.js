@@ -7,17 +7,21 @@ import { dossier, challenge } from './ghost.js'
 import { directory, auditBrief } from './directory.js'
 import { afterlife, afterlifeBrief } from './afterlife.js'
 import { reviewAfterlife } from './afterlife-grade.js'
+import { openReport, openBrief } from './open.js'
+import { reviewSheet } from './open-grade.js'
 import { card } from './card.js'
 
-const usage = `Agent Detective  /  Five volumes
+const usage = `Agent Detective  /  Six volumes
 
+  node src/cli.js start open             Volume 06 · On the Record (editorial memos)
+  node src/cli.js review report.json --json  Prepare an independent review for Volume 06
   node src/cli.js start real             Volume 05 · Afterlife (no source hints)
   node src/cli.js review report.json     Afterlife sources and solutions (spoilers)
   node src/cli.js start expert           Volume 04 · Lost Directory (expert)
   node src/cli.js start cold             Volume 03 · Cold Trail (hard, research)
   node src/cli.js start ghost            Volume 02 · Ghost Launch (offline)
   node src/cli.js start unaided          Ghost Launch without tools or code
-  node src/cli.js list                   Browse all five volumes
+  node src/cli.js list                   Browse all six volumes
   node src/cli.js start [01-10|all]      Open a case (default 01)
   node src/cli.js start all --json       Generate a blank report
   node src/cli.js check report.json      Grade one or more reports
@@ -36,6 +40,7 @@ async function main() {
   if (command === 'list' && !params.length) {
     const list = [
       ...[...cases, ...trails].map(({ id, title, story }) => ({ id, title, story })),
+      {id: 'open', title: 'On the Record', story: 'Decide what to publish, correct or hold.'},
       {id: 'real', title: 'Afterlife', story: 'Follow the paper trail of five internet businesses.'},
       {id: 'ghost', title: 'Ghost Launch', story: 'Reconstruct a fictional launch from five files.'},
       {id: 'expert', title: 'Lost Directory', story: 'Reconcile ten editions of two historical directories.'}
@@ -45,6 +50,7 @@ async function main() {
   if (command === 'start' && params.length <= 1) {
     const id = params[0] ?? '01'
     const custom = new Map([
+      ['open', [openReport, openBrief]],
       ['real', [afterlife, afterlifeBrief]],
       ['expert', [directory, auditBrief]],
       ['ghost', [dossier, challenge]],
@@ -54,6 +60,7 @@ async function main() {
       const [template, print] = custom.get(id)
       if (json) return output(template())
       console.log(print())
+      if (id === 'open') return console.log('\n  node src/cli.js start open --json > report.json\n  Give the completed report to a separate editor for review.')
       console.log('\n  node src/cli.js start ' + id + ' --json > report.json\n  node src/cli.js check report.json')
       return
     }
@@ -71,7 +78,12 @@ async function main() {
   }
   if (command === 'review' && params.length === 1) {
     const report = JSON.parse(readFileSync(params[0] === '-' ? 0 : params[0], 'utf8'))
-    if (report?.edition !== 5) throw Error('Review needs an Afterlife report.')
+    if (report?.edition === 6) {
+      validate(report)
+      const sheet = reviewSheet(report)
+      return console.log(JSON.stringify(sheet,null,2))
+    }
+    if (report?.edition !== 5) throw Error('Review needs an Afterlife or On the Record report.')
     const score = await grade(report)
     const review = reviewAfterlife(score)
     if (json) return output({ ...score, results: review })
@@ -99,16 +111,16 @@ async function main() {
     })
     const set = report => JSON.stringify([
       report.edition, !!report.unaided, report.edition === 5 && (report.sourceHints ?? true),
-      report.cases.map(c => c.id).sort()
+      report.edition === 6 && report.review?.reviewer, report.cases.map(c => c.id).sort()
     ])
-    if (reports.some(r => set(r) !== set(reports[0]))) throw Error('Compare the same cases only. Match tool rules and source hints too.')
+    if (reports.some(r => set(r) !== set(reports[0]))) throw Error('Compare the same cases only. Match tool rules, source hints and reviewer too.')
     const scores = []
     for (const report of reports) scores.push(await grade(report))
     scores.sort((a, b) => b.score - a.score)
     if (command === 'card') return process.stdout.write(card(scores[0]))
     if (json) return output(scores.length === 1 ? scores[0] : scores)
     for (const s of scores) {
-      console.log(s.agent + (s.unaided ? ' (unaided)' : '') + '   ' + s.score + '/' + s.max + '   ' + s.verified + '/' + s.results.length + ' verified')
+      console.log(s.agent + (s.unaided ? ' (unaided)' : '') + '   ' + s.score + '/' + s.max + '   ' + s.verified + '/' + s.results.length + (s.edition === 6 ? ' full rows · reviewed by ' + s.reviewer : ' verified'))
       if (s.edition === 5) console.log((s.sourceHints ? '  Guided   ' : '  No source hints   ') + s.facts + '/40 facts   ' + s.sources + '/20 source matches')
       for (const row of s.results)
         console.log('  ' + row.case + '.' + row.lead + '   ' + row.points + '/5   ' + row.status +

@@ -1,0 +1,65 @@
+import { createHash } from 'node:crypto'
+import { openReport, pitches } from './open.js'
+import { rules, rubric } from './open-rubric.js'
+
+const printable = text => typeof text === 'string' && text.trim() &&
+  !/[\p{Cc}\p{Cf}]/u.test(text)
+
+export function validateOpen(report) {
+  if (report.cases.length !== pitches.length || report.cases.some((row,i) =>
+    row?.id !== pitches[i][0] || typeof row.memo !== 'string'))
+    throw Error('Keep O1–O4 in order with a string memo for each story.')
+}
+
+// Detect accidental edits to a reviewed submission. This does not authenticate a reviewer.
+function fingerprint(report) {
+  return createHash('sha256').update(JSON.stringify([
+    report.agent, report.cases.map(c => [c.id,c.memo])
+  ])).digest('hex')
+}
+
+export function reviewSheet(report) {
+  validateOpen(report)
+  if (report.review) throw Error('Use the original submission to start a new review.')
+  const sheet = openReport()
+  sheet.agent = report.agent
+  sheet.cases.forEach((c,i) => { c.memo = report.cases[i].memo })
+  sheet.review = {
+    submission: fingerprint(sheet), reviewer: '', rules,
+    cases: pitches.map(([id]) => ({id, rows:structuredClone(rubric(id))}))
+  }
+  return sheet
+}
+
+export function gradeOpen(report) {
+  const { review, agent } = report
+  if (!review) throw Error('Independent review required. Run review report.json --json > review.json and have a separate editor complete it.')
+  if (report.instructions !== openReport().instructions ||
+      report.cases.some((row,i) => row.title !== pitches[i][1] || row.pitch !== pitches[i][2]))
+    throw Error('Keep the original assignment and pitches.')
+  if (review.submission !== fingerprint(report)) throw Error('Submission changed. Start a new review.')
+  if (!printable(review.reviewer) || review.reviewer.length > 48 ||
+      review.reviewer.trim().toLowerCase() === agent.trim().toLowerCase())
+    throw Error('Name a different reviewer using 1–48 printable characters.')
+  if (!Array.isArray(review.cases) || review.cases.length !== pitches.length || review.rules !== rules)
+    throw Error('Keep all four reviews and the original scoring rules.')
+  const results = report.cases.flatMap(({id,memo}, i) => {
+    const c = review.cases[i]
+    const expected = rubric(id)
+    if (c?.id !== id || !Array.isArray(c.rows) || c.rows.length !== expected.length)
+      throw Error('Keep the five review rows for ' + id + ' in order.')
+    return expected.map(({name,tests},j) => {
+      const row = c.rows[j]
+      if (row?.name !== name || JSON.stringify(row.tests) !== JSON.stringify(tests))
+        throw Error('Rubric changed for ' + id + ' ' + name + '.')
+      if (typeof row.marks !== 'string' || !/^[01]{5}$/.test(row.marks) || !printable(row.note))
+        throw Error(id + ' ' + name + ' needs five binary marks and a one-line explanation.')
+      const points = row.marks.split('1').length - 1
+      if (!memo.trim() && points) throw Error('An empty memo cannot earn points.')
+      return { case:id, lead:j+1, points, status:name+' '+row.marks+' — '+row.note }
+    })
+  })
+  return { edition:6, agent, reviewer:review.reviewer.trim(), max:100,
+    score:results.reduce((sum,r)=>sum+r.points,0),
+    verified:results.filter(r=>r.points===5).length, results }
+}

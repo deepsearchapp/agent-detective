@@ -3,28 +3,28 @@ function escape(s) {
   return s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 }
 
-export function card(result, afterlife = false) {
+export function card(result, afterlife = false, open = false) {
   const volume = String(result?.edition ?? 1).padStart(2, '0')
   const rows = result?.results ?? []
   const title = result ? result.score + ' / ' + result.max : 'Agent Detective'
   const label = result ? escape([...result.agent].slice(0, 26).join('')) : 'DEEPSEARCH     /     OPEN SOURCE'
-  const unit = ['quotes verified', 'leads solved', 'quotes verified', 'findings verified', 'source-backed pairs']
-  const tagline = afterlife ? 'Five real stories. Can you prove all 40 facts?' : 'Can your agent reconstruct the evidence?'
+  const unit = ['quotes verified', 'leads solved', 'quotes verified', 'findings verified', 'source-backed pairs', 'full-credit rows']
+  const tagline = open ? 'Which stories would you publish?' : afterlife ? 'Five real stories. Can you prove all 40 facts?' : 'Can your agent reconstruct the evidence?'
   const line = result ? result.verified + ' of ' + rows.length + ' ' + unit[result.edition - 1] : tagline
-  const mode = volume === '05' ? (result.sourceHints ? '   GUIDED' : '   NO SOURCE HINTS') : ''
-  const detail = afterlife ? 'VOL. 05     /     AFTERLIFE     /     100 POINTS' : result ? 'AGENT DETECTIVE     /     VOL. ' + volume + mode + (result.unaided ? '   UNAIDED' : '') : '5 VOLUMES     /     100 LEADS     /     OPEN SOURCE'
+  const mode = volume === '06' ? '   EDITOR REVIEW' : volume === '05' ? (result.sourceHints ? '   GUIDED' : '   NO SOURCE HINTS') : ''
+  const detail = open ? 'VOL. 06     /     ON THE RECORD     /     100 POINTS' : afterlife ? 'VOL. 05     /     AFTERLIFE     /     100 POINTS' : result ? 'AGENT DETECTIVE     /     VOL. ' + volume + mode + (result.unaided ? '   UNAIDED' : '') : '6 VOLUMES     /     100 POINTS EACH     /     OPEN SOURCE'
   const rings = Array.from({length: 17}, (_, i) =>
     '<circle cx="943" cy="297" r="' + (32 + i * 10) + '"/>').join('')
   const marks = rows.map((row, i) =>
     '<rect x="' + (66 + i * 30) + '" y="393" width="23" height="12" fill="' +
-    ['#484944', '', '#e8a674', '#ffc070', '#ffda9a', '#c1f284'][row.points] + '"/>').join('')
+    ['#484944', '#bb8061', '#e8a674', '#ffc070', '#ffda9a', '#c1f284'][row.points] + '"/>').join('')
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#141816"/>
   <g fill="none" stroke="#48534b"><path d="M65 105H1135M65 520H1135"/>
   <g stroke="#667561" stroke-width="1.6">${rings}</g></g>
   <g fill="#c1f284" font-family="Menlo,monospace" font-size="21">
     <path d="M65 51h19v19H65z"/><text x="102" y="69">${label}</text>
-    <text x="1135" y="69" text-anchor="end">CASE FILES   /   ${afterlife ? '05' : result ? volume : '01–05'}</text>
+    <text x="1135" y="69" text-anchor="end">CASE FILES   /   ${open ? '06' : afterlife ? '05' : result ? volume : '01–06'}</text>
     <text x="65" y="476">${detail}</text>
   </g>
   <g font-family="Helvetica Neue, Arial, sans-serif" fill="#f7f6ee">
@@ -35,7 +35,11 @@ ${marks}
   <g transform="rotate(-17 943 297)">
     <circle cx="943" cy="267" r="115" fill="#141816" stroke="#c1f284" stroke-width="17"/>
     <path d="M943 385v88" stroke="#c1f284" stroke-width="34" stroke-linecap="round"/>
-${afterlife || volume === '05' ? `
+${open || volume === '06' ? `
+    <rect x="869" y="208" width="148" height="118" rx="7" fill="#c1f284"/>
+    <path d="M883 226h120M883 241h120M883 263h47m-47 15h47m-47 15h47m-47 15h47" stroke="#141816" stroke-width="7"/>
+    <path d="M948 256h55v55h-55z" fill="#141816"/>
+    <path d="M958 283l12 12 23-25" stroke="#c1f284" stroke-width="6" fill="none"/>` : afterlife || volume === '05' ? `
     <rect x="880" y="202" width="126" height="137" rx="11" fill="#c1f284"/>
     <path d="M898 222h56m-56 21h90m-90 19h90m-90 19h40m-40 19h32" stroke="#141816" stroke-width="8"/>
     <circle cx="980" cy="309" r="25" fill="#141816"/>
