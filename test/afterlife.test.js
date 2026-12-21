@@ -183,3 +183,16 @@ test('honor the documented precision of the cited record without a general round
   row.source = 'https://example.org'
   assert.equal((await grade(report,offline)).results[4].points,0)
 })
+
+test('distinguish the announced shutdown from the observed cutoff', async () => {
+  const report = solved()
+  const row = report.cases[2].leads[0]
+  row.a = '2009-10-27'
+  assert.equal((await grade(report,offline)).results[8].points,2)
+  row.source = records[8].observed.source
+  assert.equal((await grade(report,offline)).results[8].points,5)
+  row.a = '2009-10-26'
+  assert.equal((await grade(report,offline)).results[8].points,5)
+  row.a = '2009-10-28'
+  assert.equal((await grade(report,offline)).results[8].points,2)
+})

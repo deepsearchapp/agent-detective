@@ -9,7 +9,8 @@ export const records = [
     "source": "https://www.sec.gov/Archives/edgar/data/1100683/000089161802003872/f83717e10vq.htm",
     "additionalSources": [
       "https://www.sec.gov/Archives/edgar/data/1100683/000089161802003177/f82778ae10vkza.htm",
-      "https://www.sec.gov/Archives/edgar/data/1100683/000089161802001559/f80264e10-k.htm"
+      "https://www.sec.gov/Archives/edgar/data/1100683/000089161802001559/f80264e10-k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1100683/000089161801502213/f77116e10-q.txt"
     ]
   },
   {
@@ -18,7 +19,9 @@ export const records = [
     "title": "IPET Holdings · September 2002 Form 8-K",
     "note": "The board set aside about $330,000 while declaring the 7.5 cent payment.",
     "source": "https://www.sec.gov/Archives/edgar/data/1100683/000089161802004315/f84429e8vk.htm",
-    "alternates": ["https://www.sec.gov/Archives/edgar/data/1100683/000089161802004315/f84429exv99w1.txt"]
+    "alternates": [
+      "https://www.sec.gov/Archives/edgar/data/1100683/000089161802004315/f84429exv99w1.txt"
+    ]
   },
   {
     "a": "34741080",
@@ -51,7 +54,10 @@ export const records = [
     "b": "767.1",
     "title": "AOL · Bebo asset sale, June report",
     "note": "The initial quarter reported a $2.2 million pre-tax loss and an estimated $767.1 million tax basis. Later filings changed both figures.",
-    "source": "https://www.sec.gov/Archives/edgar/data/1468516/000119312510176095/d10q.htm"
+    "source": "https://www.sec.gov/Archives/edgar/data/1468516/000119312510176095/d10q.htm",
+    "additionalSources": [
+      "https://www.sec.gov/Archives/edgar/data/1468516/000119312510176084/dex991.htm"
+    ]
   },
   {
     "a": "756.8",
@@ -71,12 +77,18 @@ export const records = [
     "a": "2009-10-26",
     "b": "Archive Team",
     "title": "Library of Congress · Born-digital test data",
-    "note": "The Signal dates the US GeoCities discontinuation to October 26 and describes the rescue as partial.",
+    "note": "The Signal dates the US GeoCities discontinuation to October 26 and describes the rescue as partial. October 26 was the announced date. Archive Team observed the cutoff on October 27. Its account supports both dates in the version without hints.",
     "source": "https://blogs.loc.gov/thesignal/2014/03/where-are-the-born-digital-archives-test-data-sets/",
     "additionalSources": [
       "https://ascii.textfiles.com/archives/2720",
-      "https://archive.org/web/geocities.php"
-    ]
+      "https://archive.org/web/geocities.php",
+      "https://internetarchive.wordpress.com/2009/08/25/geocities-preserved/",
+      "https://wiki.archiveteam.org/index.php/GeoCities"
+    ],
+    "observed": {
+      "a": "2009-10-27",
+      "source": "https://wiki.archiveteam.org/index.php/GeoCities"
+    }
   },
   {
     "a": "642",
@@ -119,7 +131,8 @@ export const records = [
     "note": "The receiving platform withdrew the playback deadline and offered a manual transfer option.",
     "source": "https://blog.youtube/news-and-events/update-on-google-video-finding-easier/",
     "additionalSources": [
-      "https://developers.google.com/search/blog/2011/04/update-on-google-video-finding-easier"
+      "https://developers.google.com/search/blog/2011/04/update-on-google-video-finding-easier",
+      "https://youtube.googleblog.com/2011/04/update-on-google-video-finding-easier.html"
     ]
   },
   {
@@ -152,7 +165,11 @@ export const records = [
     "b": "50",
     "title": "eBay · November closing",
     "note": "At closing eBay retained about 30%. Its $50 million senior debt purchase was distinct from the $125 million note it received.",
-    "source": "https://www.sec.gov/Archives/edgar/data/1065088/000119312509238625/dex991.htm"
+    "source": "https://www.sec.gov/Archives/edgar/data/1065088/000119312509238625/dex991.htm",
+    "additionalSources": [
+      "https://ebay2018ir.q4web.com/investor-news/press-release-details/2009/EBay-Inc-Completes-Sale-of-Skype/default.aspx",
+      "https://investors.ebayinc.com/investor-news/press-release-details/2009/EBay-Inc-Completes-Sale-of-Skype/default.aspx"
+    ]
   },
   {
     "a": "620",

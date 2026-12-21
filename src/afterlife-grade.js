@@ -62,7 +62,8 @@ export function gradeAfterlife(report) {
     const rounded = !guided && ref.rounded && sameRecord(row.source, ref.rounded.source)
     const a = canonical(row.a)
     const b = canonical(row.b)
-    const aOK = a === canonical(ref.a) || !!rounded && a === ref.rounded.a
+    const aOK = a === canonical(ref.a) || (!!rounded && a === ref.rounded.a) ||
+      (!guided && !!ref.observed && a === ref.observed.a && sameRecord(row.source, ref.observed.source))
     const bOK = b === canonical(ref.b) || !!rounded && b === ref.rounded.b ||
       (!guided && !!ref.alternateTitle && b === canonical(ref.alternateTitle))
     const sources = [ref.source, ...(ref.alternates ?? [])]

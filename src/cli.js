@@ -82,6 +82,7 @@ async function main() {
       if (!score.sourceHints) {
         for (const url of r.additionalSources ?? []) console.log(url)
         if (r.rounded) console.log('A  ' + r.rounded.a + '    B  ' + r.rounded.b + '    ' + r.rounded.source)
+        if (r.observed) console.log('A  ' + r.observed.a + '    ' + r.observed.source)
         if (r.alternateTitle) console.log('B  ' + r.alternateTitle + '    ' + r.titleSource)
       }
       console.log()
