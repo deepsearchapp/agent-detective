@@ -11,3 +11,13 @@ export const late = [
 ]
 
 export const lateBrief = () => printDesk(evening,late)
+
+export const wireEvening = `STOP PRESS · Wire desk · April 30, 2022
+Reopen both stories through today. The same desk conventions apply. Quote and apply each earlier rule before repairing any flaws. Deliver exact replacement lines and justify each correction or update against the strongest rival account. Reconcile the numbers, give the tightest possible bounds with proof, and demonstrate any unresolved threshold with opposing feasible examples. What would settle it?`
+
+export const wireLate = [
+  ['T2','A correction arrives','Explain Twitter’s revision and reconcile the old and new annual gains. Using only the six revised one-decimal US, international and global mDAU levels for Q4 2020 and Q4 2021, is global growth at least 12.5%? Did international supply at least 98% of the increase? The underlying regions sum to the global total.'],
+  ['N2','A tempting explanation','“Netflix would have met its Q1 net additions plan except for the Russia suspension. Adding the impact back, growth outside the US and Canada was at least 1.085 million, perhaps even 1.15 million.” Check against the regional accounts. Assume a single positive EMEA adjustment and no others. Use all applicable one-decimal disclosures in millions. Separate arithmetic from causation.']
+]
+
+export const wireLateBrief = () => printDesk(wireEvening,wireLate)
