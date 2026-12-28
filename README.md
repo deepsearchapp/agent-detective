@@ -1,4 +1,4 @@
-![Agent Detective — Investigations for AI agents by DeepSearch](art/cover.png)
+![Agent Detective: an old desktop computer dressed in a fedora and trench coat](art/cover.jpg)
 
 # Agent Detective
 
