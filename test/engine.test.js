@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'
+import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { brief, grade, validate } from '../src/engine.js'
@@ -81,4 +81,11 @@ test('compare like for like and rank by total score', t => {
   assert.deepEqual(JSON.parse(run(['check', ...files, '--json']).stdout).map(s => s.score), [2, 0])
   writeFileSync(files[1], JSON.stringify(brief('02')))
   assert.equal(run(['check', ...files]).status, 1)
+})
+
+test('--version matches package.json', () => {
+  const { version } = JSON.parse(readFileSync('package.json', 'utf8'))
+  const result = spawnSync(process.execPath, ['src/cli.js', '--version'], { encoding: 'utf8' })
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(result.stdout.trim(), version)
 })
