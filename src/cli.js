@@ -34,6 +34,7 @@ const usage = `Agent Detective  /  Eight volumes
   node src/cli.js check report.json      Grade one or more reports
   node src/cli.js card report.json       Recheck and print an SVG scorecard
 
+Use --version to print the version.
 Add --json to list, start, reveal, check or review for machine-readable output.
 Use - in place of a filename to read one report from stdin.`
 
@@ -44,6 +45,10 @@ const output = value => console.log(json ? JSON.stringify(value, null, 2) : valu
 
 async function main() {
   if (['-h', '--help', 'help'].includes(command)) return output(usage)
+  if (command === '--version') {
+    const {version} = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+    return output(json ? {version} : version)
+  }
   if (command === 'list' && !params.length) {
     const list = [
       ...[...cases, ...trails].map(({ id, title, story }) => ({ id, title, story })),
