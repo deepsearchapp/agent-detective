@@ -174,4 +174,7 @@ main().catch(error => {
   const message = error instanceof SyntaxError ? 'Invalid JSON. Generate a template with start --json.' : error.message
   console.error(json ? JSON.stringify({ error: message }) : message)
   process.exitCode = 1
+}).finally(() => {
+  // A proxy can keep the connection of a request that timed out for minutes, and Node.js would wait for that.
+  process.stdout.write('', () => process.exit())
 })
