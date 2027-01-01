@@ -41,7 +41,19 @@ Use - in place of a filename to read one report from stdin.`
 const args = process.argv.slice(2)
 const json = args.includes('--json')
 const [command = 'start', ...params] = args.filter(arg => arg !== '--json')
-const output = value => console.log(json ? JSON.stringify(value, null, 2) : value)
+const output = value => console.log(json ? stringify(value) : value)
+
+function read(file) {
+  const bytes = readFileSync(file === '-' ? 0 : file)
+  const encoding = bytes[0] === 0xff && bytes[1] === 0xfe ? 'utf-16le' : 'utf-8'
+  return JSON.parse(new TextDecoder(encoding).decode(bytes))
+}
+
+function stringify(value) {
+  const text = JSON.stringify(value, null, 2)
+  if (process.platform !== 'win32' || process.stdout.isTTY) return text
+  return text.replace(/[^\0-\x7f]/g, c => '\\u' + c.charCodeAt().toString(16).padStart(4, '0'))
+}
 
 async function main() {
   if (['-h', '--help', 'help'].includes(command)) return output(usage)
@@ -95,16 +107,16 @@ async function main() {
     return
   }
   if (['reveal','review'].includes(command) && params.length === 1) {
-    const report = JSON.parse(readFileSync(params[0] === '-' ? 0 : params[0], 'utf8'))
+    const report = read(params[0])
     if (command === 'reveal') {
       if (report?.edition !== 7) throw Error('Reveal needs a Stop Press first edition.')
       validate(report)
-      return console.log(JSON.stringify(reveal(report),null,2))
+      return console.log(stringify(reveal(report)))
     }
     if ([6,7,8].includes(report?.edition)) {
       validate(report)
       const sheet = reviewSheet(report)
-      return console.log(JSON.stringify(sheet,null,2))
+      return console.log(stringify(sheet))
     }
     if (report?.edition !== 5) throw Error('Review needs a report from Volumes 05–08.')
     const score = await grade(report)
@@ -128,7 +140,7 @@ async function main() {
     if (!params.length || (command === 'card' && (json || params.length !== 1)) ||
         (params.length > 1 && params.includes('-'))) throw Error(usage)
     const reports = params.map(file => {
-      const report = JSON.parse(readFileSync(file === '-' ? 0 : file, 'utf8'))
+      const report = read(file)
       validate(report)
       return report
     })
