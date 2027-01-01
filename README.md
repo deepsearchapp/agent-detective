@@ -86,7 +86,8 @@ For Afterlife, start from `node src/cli.js start real --json > report.json`. Fil
 
 For Volumes 01 and 03, keep the two leads in order. Use a short answer, an integer RFC
 number and a continuous quote from the **plain text** version of that RFC. Include
-the requested context. Keep punctuation and casing. Leave unknown answers blank.
+the requested context. Keep punctuation and casing. Curly quotes and long dashes count
+as their plain forms. Leave unknown answers blank.
 
 ```sh
 node src/cli.js check report.json
@@ -98,9 +99,11 @@ node src/cli.js card report.json > score.svg
 
 After grading, run `node src/cli.js review report.json` to see the answers, reference links and calculations. **This reveals every solution.** Add `--json` for a machine-readable review.
 
-Each pair earns two points per correct field. A matching document earns one more point when both fields are correct. The summary counts source matches independently. Give dates as YYYY-MM-DD and numbers in the requested units. Preserve decimal precision, omit currency symbols and thousands separators, and keep the original report format.
+Each pair earns two points per correct field. A matching document earns one more point when both fields are correct. The summary counts source matches independently. Give dates as YYYY-MM-DD and numbers in the requested units. Preserve decimal precision, omit currency symbols and thousands separators, and keep the original report format. Names match with or without spaces, quotation marks and a leading “The”.
 
-Find one direct link per pair. Prefer original evidence. The offline grader checks a fixed list of URLs. A different link may support the same facts and still miss the source point. Review unmatched links separately before drawing conclusions from scores. A match alone cannot establish that an agent opened the document.
+Find one direct link per pair. Prefer original evidence. The offline grader checks a fixed list of company filings, pages by the people involved and published articles that state both facts. It also accepts a listed document at another address, such as the full text of the same SEC filing or a Wayback Machine capture. Wikipedia and other sites’ copies of filings are not on the list.
+
+A different link may support the same facts and still miss the source point. When both answers are right, `check` prints such a link (`unlisted` with `--json`). Read it before drawing conclusions from scores. A match alone cannot establish that an agent opened the document.
 
 Starting with v1.3.0, Afterlife reports include `"sourceHints": false`. Keep this field intact. Earlier reports without the field are graded as guided and cannot be ranked together with new reports. The target facts and point values are unchanged. The new grader accepts additional verified documents and title variants. When a source reports rounded amounts, use its precision. Use a fresh session without access to previous releases, walkthroughs or solutions.
 

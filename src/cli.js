@@ -129,7 +129,8 @@ async function main() {
       if (!score.sourceHints) {
         for (const url of r.additionalSources ?? []) console.log(url)
         if (r.rounded) console.log('A  ' + r.rounded.a + '    B  ' + r.rounded.b + '    ' + r.rounded.source)
-        if (r.observed) console.log('A  ' + r.observed.a + '    ' + r.observed.source)
+        if (r.observed)
+          for (const url of [r.observed.source, ...(r.observed.additionalSources ?? [])]) console.log('A  ' + r.observed.a + '    ' + url)
         if (r.alternateTitle) console.log('B  ' + r.alternateTitle + '    ' + r.titleSource)
       }
       console.log()
@@ -157,9 +158,11 @@ async function main() {
     for (const s of scores) {
       console.log(s.agent + (s.unaided ? ' (unaided)' : s.wire ? ' (wire desk)' : '') + '   ' + s.score + '/' + s.max + '   ' + s.verified + '/' + s.results.length + (s.edition >= 6 ? ' full rows · reviewed by ' + s.reviewer : ' verified'))
       if (s.edition === 5) console.log((s.sourceHints ? '  Guided   ' : '  No source hints   ') + s.facts + '/40 facts   ' + s.sources + '/20 source matches')
-      for (const row of s.results)
+      for (const row of s.results) {
+        const link = row.source ?? row.unlisted
         console.log('  ' + row.case + '.' + row.lead + '   ' + row.points + (s.edition === 8 ? '/10   ' : '/5   ') + row.status +
-          (row.source ? '   ' + row.source : ''))
+          (link ? '   ' + link : ''))
+      }
     }
     return
   }

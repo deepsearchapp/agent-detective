@@ -47,7 +47,7 @@ export function validateGhost(report) {
 }
 
 function matches(actual, expected) {
-  let value = actual.trim().toUpperCase().replace(/[–—]/g, '-').replace(/\s*-\s*/g, '-')
+  let value = actual.trim().toUpperCase().replace(/[‐-―−]/g, '-').replace(/\s*-\s*/g, '-')
   if (/^[A-Z]+$/.test(expected)) return value.replace(/[,\s]/g, '') === expected
   if (/^\d{7,8}$/.test(expected)) return value.replace(/[,\s]/g, '') === expected
   value = value.replace(/\s*,\s*|\s+/g, ',').replace(/(^|,)0+(?=\d)/g, '$1')

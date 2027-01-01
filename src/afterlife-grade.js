@@ -1,5 +1,6 @@
 import { records } from './afterlife-key.js'
 import { stories } from './afterlife.js'
+import { plain } from './plain.js'
 
 export function validateAfterlife(report) {
   if (report.sourceHints !== undefined && typeof report.sourceHints !== 'boolean')
@@ -12,7 +13,7 @@ export function validateAfterlife(report) {
 
 // Compare decimal strings exactly, without floating-point rounding.
 function canonical(value) {
-  const s = value.trim().replace(/\s+/g, ' ').toLowerCase()
+  const s = plain(value).trim().replace(/\s+/g, ' ').toLowerCase()
   if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)) return s
   const [whole, fraction = ''] = s.replace(/^[+-]/,'').split('.')
   const digits = (whole || '0').replace(/^0+(?=\d)/,'')
@@ -20,37 +21,45 @@ function canonical(value) {
   return (s.startsWith('-') ? '-' : '') + digits + (tail ? '.'+tail : '')
 }
 
+// Names may be quoted, closed up or start with an article: “ArchiveTeam”, The Archive Team.
+const name = value => canonical(value).replace(/["'`]/g, '').replace(/^the /, '').replaceAll(' ', '')
+const same = (value, answer) => /[a-z]/i.test(answer)
+  ? name(value) === name(answer) : canonical(value) === canonical(answer)
+
+// A Wayback Machine capture stands for the page it holds.
+const capture = /^\s*https?:\/\/web\.archive\.org\/web\/[^/]+\/(?:(https?):\/+)?/i
+
 function parseReference(value) {
   try {
-    const url = new URL(value)
+    const url = new URL(value.replace(capture, (_, scheme = 'http') => scheme + '://'))
     if (!['http:','https:'].includes(url.protocol) || url.username || url.password || url.port) return null
-    const host = url.hostname === 'sec.gov' ? 'www.sec.gov' : url.hostname
-    let path = decodeURIComponent(url.pathname).replace(/\/$/,'')
+    const host = url.hostname.replace(/^www\./, '').replace(/^archiveteam\.org$/, 'wiki.archiveteam.org')
+    let path = decodeURIComponent(url.pathname).replace(/\/$/,'').toLowerCase()
     // EDGAR redirects ten-digit padded CIKs to the same unpadded directory.
     // Preserve accession numbers (including all their leading zeroes).
-    if (host === 'www.sec.gov') path = path.replace(/^(\/Archives\/edgar\/data\/)0+(?=\d+\/)/, '$1')
+    if (host === 'sec.gov') path = path.replace(/^(\/archives\/edgar\/data\/)0+(?=\d+\/)/, '$1')
     if (host === 'wiki.archiveteam.org') {
       if (path === '/index.php' && url.searchParams.has('title'))
-        path += '/' + url.searchParams.get('title')
+        path += '/' + url.searchParams.get('title').toLowerCase()
       path = path.replaceAll(' ', '_')
     }
     return { host, path }
   } catch { return null }
 }
 
-// No submitted URL is fetched. A filing index must name the same accession.
+// No submitted URL is fetched. An index, folder or full text must name the same accession.
 export function sameRecord(value, reference) {
   const got = parseReference(value)
   const want = parseReference(reference)
   if (!got || !want || got.host !== want.host) return false
   if (got.path === want.path) return true
-  if (got.host !== 'www.sec.gov') return false
-  const [,dir,cik,accession] = want.path.match(/^(\/Archives\/edgar\/data\/(\d+))\/(\d{18})\//) ?? []
+  if (got.host !== 'sec.gov') return false
+  const [,dir,cik,accession] = want.path.match(/^(\/archives\/edgar\/data\/(\d+))\/(\d{18})\//) ?? []
   if (!cik) return false
   const dashed = accession.slice(0,10)+'-'+accession.slice(10,12)+'-'+accession.slice(12)
-  return ['.htm','.html'].some(ext =>
-    got.path === dir+'/'+accession+'/'+dashed+'-index'+ext ||
-    got.path === dir+'/'+dashed+'-index'+ext)
+  const folder = dir+'/'+accession
+  return got.path === folder || ['-index.htm','-index.html','.txt'].some(end =>
+    [folder,dir].some(at => got.path === at+'/'+dashed+end))
 }
 
 export function gradeAfterlife(report) {
@@ -58,23 +67,26 @@ export function gradeAfterlife(report) {
   const results = report.cases.flatMap((c,i) => c.leads.map((row,j) => {
     const ref = records[i*4+j]
     // Guided reports required a specific document. Only the open search
-    // accepts alternative records, including a different reporting precision.
-    const rounded = !guided && ref.rounded && sameRecord(row.source, ref.rounded.source)
+    // accepts alternative records, including a different date or reporting precision.
+    const cites = ({source, additionalSources = []}) =>
+      [source, ...additionalSources].some(url => sameRecord(row.source, url))
     const a = canonical(row.a)
     const b = canonical(row.b)
-    const aOK = a === canonical(ref.a) || (!!rounded && a === ref.rounded.a) ||
-      (!guided && !!ref.observed && a === ref.observed.a && sameRecord(row.source, ref.observed.source))
-    const bOK = b === canonical(ref.b) || !!rounded && b === ref.rounded.b ||
-      (!guided && !!ref.alternateTitle && b === canonical(ref.alternateTitle))
+    const rounded = !guided && ref.rounded && cites(ref.rounded)
+    const observed = !guided && ref.observed && a === ref.observed.a && cites(ref.observed)
+    const aOK = same(row.a, ref.a) || !!observed || (!!rounded && a === ref.rounded.a)
+    const bOK = same(row.b, ref.b) || (!!rounded && b === ref.rounded.b)
     const sources = [ref.source, ...(ref.alternates ?? [])]
     if (!guided && ref.additionalSources) sources.push(...ref.additionalSources)
     const sourceOK = rounded
       ? a === ref.rounded.a && b === ref.rounded.b
-      : sources.some(url => sameRecord(row.source, url))
+      : !!observed || sources.some(url => sameRecord(row.source, url))
     const points = (aOK ? 2 : 0) + (bOK ? 2 : 0) + (aOK && bOK && sourceOK ? 1 : 0)
     const misses = [!aOK && 'A', !bOK && 'B', !sourceOK && 'source'].filter(Boolean)
+    // Both answers hold, so a link outside the list deserves a look.
+    const unlisted = aOK && bOK && !sourceOK && parseReference(row.source) && new URL(row.source).href
     return { case: c.id, lead: j+1, aOK, bOK, sourceOK, points,
-      status: misses.length ? 'check '+misses.join(', ') : 'verified' }
+      status: misses.length ? 'check '+misses.join(', ') : 'verified', ...(unlisted ? {unlisted} : {}) }
   }))
   return {
     edition: 5, sourceHints: guided, agent: report.agent, max: 100,
