@@ -166,6 +166,8 @@ Keep the report for anyone who wants to reproduce a result.
 
 Listing and starting cases work offline. Ghost Launch, Lost Directory and Afterlife also grade offline. One Tip, On the Record and Stop Press review sheets are generated and scored offline too. The grader never opens submitted URLs. For Volumes 01 and 03, grading and cards fetch only expected
 documents from `www.rfc-editor.org` over HTTPS when a quote qualifies for checking.
+Requests go through the proxy in `HTTPS_PROXY` if there is one. If a cloud session limits
+network access, allow that site first.
 The archive can see your IP and the requested documents. No submission, label or
 score is uploaded. Your agent’s search tools have their own data policies.
 An unavailable source stops grading with exit code 1. Retry later.
