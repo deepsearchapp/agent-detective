@@ -28,7 +28,7 @@ Four systems correctly classified every one of 48 claims with evidence supplied.
 The coordinator needs **Node.js 22+** and Git. No install step. The unscoped npm package with this name is unrelated.
 
 ```sh
-git clone --depth 1 --branch v1.7.0 https://github.com/deepsearchapp/agent-detective.git
+git clone --depth 1 --branch v1.7.1 https://github.com/deepsearchapp/agent-detective.git
 cd agent-detective
 node src/cli.js start tip --json > report.json
 ```
