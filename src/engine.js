@@ -4,6 +4,7 @@ import { validateAfterlife, gradeAfterlife } from './afterlife-grade.js'
 import { trails, trailIntro } from './trails.js'
 import { gradeGhost, validateGhost, gradeDirectory, validateDirectory } from './verdict.js'
 import { cases } from './cases.js'
+import { plain } from './plain.js'
 
 export const normalize = s => s.replace(/\s+/gu, ' ').trim()
 const fold = s => normalize(s).toLowerCase()
@@ -80,10 +81,10 @@ export async function grade(report, read = download) {
     const key = (report.edition === 3 ? trails : cases).find(c => c.id === item.id)
     for (const [i, [, id, answer, context]] of key.leads.entries()) {
       const lead = item.leads[i]
-      const quote = normalize(lead.quote)
+      const quote = normalize(plain(lead.quote))
       const row = { case: key.id, lead: i + 1, points: 0, status: 'wrong answer' }
       results.push(row)
-      if (fold(lead.answer) !== fold(answer)) continue
+      if (fold(plain(lead.answer)) !== fold(answer)) continue
       row.points = 2
       row.status = 'wrong or missing RFC'
       if (lead.rfc !== id) continue

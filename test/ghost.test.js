@@ -168,6 +168,14 @@ test('partial credit, shape checks, CLI transport and field boundaries', async (
   assert.throws(()=>validate(report))
 })
 
+test('ranges count with any kind of dash', async () => {
+  const report = dossier()
+  for (const typed of ['1-16,24-43,75-90','1–16, 24—43, 75‑90']) {
+    report.cases[1].leads[0].evidence = typed
+    assert.equal((await grade(report)).score,2,typed)
+  }
+})
+
 test('cold trails are distinct from the RFC starter edition', async () => {
   const report = brief('cold')
   assert.equal(report.cases.length,10)

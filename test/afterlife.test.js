@@ -196,3 +196,77 @@ test('distinguish the announced shutdown from the observed cutoff', async () => 
   row.a = '2009-10-28'
   assert.equal((await grade(report,offline)).results[8].points,2)
 })
+
+test('a listed document counts at its other addresses', async () => {
+  const filing = records[0].source
+  const folder = filing.slice(0,filing.lastIndexOf('/'))
+  const text = '0000891618-02-003872.txt'
+  const page = records[9].source
+  const wiki = records[14].source
+  const same = [
+    [folder+'/'+text, filing], [folder.replace('/000089161802003872','/')+text, filing], [folder+'/', filing],
+    [filing.toLowerCase(), filing], [page.replace('https://','https://www.'), page],
+    ['https://web.archive.org/web/20101101000000/http://ascii.textfiles.com/archives/2757', page],
+    ['https://web.archive.org/web/2010id_/ascii.textfiles.com:80/archives/2757/', page],
+    ['http://www.archiveteam.org/index.php?title=Google_Video', wiki],
+    ['https://web.archive.org/web/2011/http://archiveteam.org/index.php?title=Google_Video', wiki]
+  ]
+  for (const [cited,listed] of same) assert.ok(sameRecord(cited,listed),cited)
+  const other = [
+    [folder+'/'+text.replace('3872','3873'), filing], [folder.replace('3872','3873')+'/', filing],
+    [folder+'/'+text+'.zip', filing], ['https://example.org'+new URL(folder).pathname+'/'+text, filing],
+    ['https://web.archive.org/web/2010/http://ascii.textfiles.com/archives/2720', page],
+    ['https://web.archive.org/web/2010/', page], ['https://example.org/web/2010/'+page, page],
+    ['http://www.archiveteam.org/index.php?title=Google_Groups', wiki]
+  ]
+  for (const [cited,listed] of other) assert.ok(!sameRecord(cited,listed),cited)
+})
+
+test('names and dates count however they are typed', async () => {
+  const report = solved()
+  const leads = report.cases.flatMap(c => c.leads)
+  for (const [i,field,typed] of [
+    [8,'b','ArchiveTeam'], [8,'b','The Archive Team'], [8,'b','the “Archive Team”'],
+    [13,'b','“Upload Videos to YouTube”'], [14,'a','`googlegargle`'], [15,'a','2012‑08‑20']
+  ]) {
+    const key = leads[i][field]
+    leads[i][field] = typed
+    assert.equal((await grade(report,offline)).results[i].points,5,typed)
+    leads[i][field] = key
+  }
+  for (const typed of ['Internet Archive','Archive Teams','Team Archive','The']) {
+    leads[8].b = typed
+    assert.equal((await grade(report,offline)).results[8].points,2,typed)
+  }
+  leads[2].a = '34 741 080'
+  assert.equal((await grade(report,offline)).results[2].points,2)
+})
+
+test('an article that dates the shutdown to October 27 supports that date only', async () => {
+  const report = solved()
+  const row = report.cases[2].leads[0]
+  const [article] = records[8].observed.additionalSources
+  Object.assign(row,{a:'2009-10-27',b:'ArchiveTeam',source:article})
+  assert.equal((await grade(report,offline)).results[8].points,5)
+  assert.equal((await grade({...report,sourceHints:true},offline)).results[8].points,2)
+  row.a = '2009-10-26'
+  assert.equal((await grade(report,offline)).results[8].points,4)
+})
+
+test('review shows every link the grader accepts', () => {
+  const shown = run(['review','-'],JSON.stringify(afterlife())).stdout
+  for (const link of JSON.stringify(records).match(/https?:[^"]+/g)) assert.ok(shown.includes(link),link)
+})
+
+test('check prints an unlisted link when both answers are right', () => {
+  const report = solved()
+  const row = report.cases[0].leads[0]
+  row.source = 'https://example.org/pets\u001b[2J'
+  const shown = /R1\.1   4\/5   check source   https:\/\/example\.org\/pets%1B\[2J/
+  assert.match(run(['check','-'],JSON.stringify(report)).stdout,shown)
+  assert.equal(JSON.parse(run(['check','-','--json'],JSON.stringify(report)).stdout).results[0].unlisted,'https://example.org/pets%1B[2J')
+  row.a = '2001-01-17'
+  assert.doesNotMatch(run(['check','-'],JSON.stringify(report)).stdout,/example\.org/)
+  Object.assign(row,{a:records[0].a,source:'my notes'})
+  assert.match(run(['check','-'],JSON.stringify(report)).stdout,/R1\.1   4\/5   check source\n/)
+})

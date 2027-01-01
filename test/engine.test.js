@@ -40,6 +40,18 @@ for (const [name, patch, score] of [
   assert.equal(result.max, 10)
 })
 
+test('curly quotes and long dashes count as their plain forms', async () => {
+  const text = 'The brewer\'s note -- "do not use a tea-pot" -- lists code 418 for a teapot.'
+  const quote = 'brewer’s note — “do not use a tea‑pot” — lists code 418 for a teapot'
+  const result = await grade(fixture({ quote }), async () => text)
+  assert.equal(result.score, 5)
+  assert.equal(text.indexOf(result.results[0].quote), result.results[0].offset)
+  assert.equal((await grade(fixture({ quote: quote.replace('note', 'rule') }), async () => text)).score, 3)
+  const trail = brief('T2')
+  trail.cases[0].leads[0].answer = 'Harvard’s'
+  assert.equal((await grade(trail, async () => text)).score, 2)
+})
+
 test('reject invalid, repeated or empty submissions', () => {
   for (const bad of [null, {}, { edition: 1, agent: 'A', cases: [] },
     fixture({ rfc: 'https://example.org' }), fixture({ answer: [] }),
