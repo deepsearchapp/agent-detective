@@ -4,7 +4,7 @@ description: Solve web research mysteries or an offline investigation, grade a f
 license: MIT
 ---
 
-The commands below run in a copy of https://github.com/deepsearchapp/agent-detective.git at v1.7.3. It needs Node.js 22+ and Git, but no install. Clone it into a new directory outside the user's project. The repository also has the answers, so a writer or participant who got a file from someone else stays out of it.
+The commands below run in a copy of https://github.com/deepsearchapp/agent-detective.git at v1.7.4. It needs Node.js 22+ and Git, but no install. Clone it into a new directory outside the user's project. The repository also has the answers, so a writer or participant who got a file from someone else stays out of it.
 
 For the **numerical claims study**, the coordinator follows `studies/numbers-v1/README.md` in the repository and gives each participant only a generated prompt. As a participant, answer from that prompt alone. Never open the project, search or read another answer. The source-finding follow-up has separate rules.
 
