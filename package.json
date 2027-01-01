@@ -12,5 +12,5 @@
     "test": "node --test test/*.test.js studies/numbers-v1/*.test.mjs",
     "test:live": "node test/live.js && node test/directory-live.js"
   },
-  "files": ["src", "SKILL.md", "STOP-PRESS.md", "ONE-TIP.md", "studies/numbers-v1"]
+  "files": ["src", "skills", "STOP-PRESS.md", "ONE-TIP.md", "studies/numbers-v1"]
 }
