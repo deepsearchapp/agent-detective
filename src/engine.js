@@ -95,7 +95,11 @@ export async function grade(report, read = download) {
       if (![answer, context].every(term => fold(quote).includes(fold(term)))) continue
       if (!cache.has(id)) {
         try { cache.set(id, normalize(await read(id))) }
-        catch { throw Error('Could not verify ' + source(id) + '. Retry later. No score issued.') }
+        catch (error) {
+          // Node.js only says "fetch failed". The reason is behind it, such as a proxy that blocks the site.
+          while (error.cause) error = error.cause
+          throw Error('Could not verify ' + source(id) + ' (' + (error.message || error.code) + '). Retry later. No score issued.')
+        }
       }
       const body = cache.get(id)
       row.status = 'quote not found verbatim'

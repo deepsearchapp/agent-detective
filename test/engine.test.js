@@ -1,9 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { spawnSync } from 'node:child_process'
+import { execFile, spawnSync } from 'node:child_process'
 import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs'
+import { createServer } from 'node:http'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
+import { promisify } from 'node:util'
 import { brief, grade, validate } from '../src/engine.js'
 import { card } from '../src/card.js'
 
@@ -100,4 +102,26 @@ test('--version matches package.json', () => {
   const result = spawnSync(process.execPath, ['src/cli.js', '--version'], { encoding: 'utf8' })
   assert.equal(result.status, 0, result.stderr)
   assert.equal(result.stdout.trim(), version)
+})
+
+const needsProxySupport = !process.allowedNodeEnvironmentFlags.has('--use-env-proxy') && 'needs Node.js 22.21'
+test('the proxy from the environment is used, and its refusal is reported', { skip: needsProxySupport }, async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'detective-'))
+  t.after(() => rmSync(dir, { recursive: true }))
+  const file = join(dir, 'report.json')
+  writeFileSync(file, JSON.stringify(fixture()))
+  const asked = []
+  const proxy = createServer().on('connect', (request, socket) => {
+    asked.push(request.url)
+    socket.end('HTTP/1.1 403 Forbidden\r\n\r\n')
+  })
+  await new Promise(resolve => proxy.listen(0, '127.0.0.1', resolve))
+  const address = '127.0.0.1:' + proxy.address().port
+  const env = { ...process.env, https_proxy: address, HTTPS_PROXY: address, no_proxy: '', NO_PROXY: '', NODE_USE_ENV_PROXY: '' }
+  const check = promisify(execFile)(process.execPath, ['src/cli.js', 'check', file], { env })
+  const { code, stderr } = await check.catch(error => error)
+  proxy.close()
+  assert.deepEqual(asked, ['www.rfc-editor.org:443'])
+  assert.equal(code, 1)
+  assert.match(stderr, /rfc2324\.txt \(.*403.*\)\. Retry later\. No score issued/)
 })

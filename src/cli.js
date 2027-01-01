@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import './proxy.js'
 import { readFileSync } from 'node:fs'
 import { trails } from './trails.js'
 import { cases } from './cases.js'
