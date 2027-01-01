@@ -125,3 +125,10 @@ test('the proxy from the environment is used, and its refusal is reported', { sk
   assert.equal(code, 1)
   assert.match(stderr, /rfc2324\.txt \(.*403.*\)\. Retry later\. No score issued/)
 })
+
+const blocked = 'data:text/javascript,globalThis.fetch=async()=>new Response("",{status:403,headers:{"x-deny-reason":"host_not_allowed"}})'
+test('a proxy that answers in place of the site is recognized', () => {
+  const { status, stderr } = spawnSync(process.execPath, ['--import', blocked, 'src/cli.js', 'check', '-'], { encoding: 'utf8', input: JSON.stringify(fixture()) })
+  assert.equal(status, 1)
+  assert.match(stderr, /rfc2324\.txt \(a proxy blocked the request\)\. Retry later/)
+})
