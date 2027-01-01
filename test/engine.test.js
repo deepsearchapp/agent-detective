@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFile, spawn, spawnSync } from 'node:child_process'
 import { once } from 'node:events'
-import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
@@ -103,6 +103,14 @@ test('--version matches package.json', () => {
   const result = spawnSync(process.execPath, ['src/cli.js', '--version'], { encoding: 'utf8' })
   assert.equal(result.status, 0, result.stderr)
   assert.equal(result.stdout.trim(), version)
+})
+
+test('an installed skill has the instructions and no answers', () => {
+  // Installers copy the whole repository for a SKILL.md at its root.
+  assert.ok(!existsSync('SKILL.md'))
+  assert.deepEqual(readdirSync('skills/agent-detective'), ['SKILL.md'])
+  const { version } = JSON.parse(readFileSync('package.json', 'utf8'))
+  assert.ok(readFileSync('skills/agent-detective/SKILL.md', 'utf8').includes(`agent-detective.git at v${version}.`))
 })
 
 const needsProxySupport = !process.allowedNodeEnvironmentFlags.has('--use-env-proxy') && 'needs Node.js 22.21'

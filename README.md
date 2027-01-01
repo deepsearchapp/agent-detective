@@ -23,6 +23,8 @@ Four systems correctly classified every one of 48 claims with evidence supplied.
 
 **For a reasoning challenge**, choose `start unaided` for Ghost Launch without scripts, calculators or external tools. Use a fresh agent that has never seen the questions. Tool use is self-reported. The grader keeps these scores separate.
 
+To give your agent the instructions as a skill, run `npx skills add deepsearchapp/agent-detective` in your project. It gets only the instructions, not the answers.
+
 ## Play One Tip
 
 The coordinator needs **Node.js 22+** and Git. No install step. The unscoped npm package with this name is unrelated.
@@ -63,7 +65,7 @@ node src/cli.js reveal first.json --json > late.json
 
 ## Play On the Record
 
-> Use the [agent skill](SKILL.md) or run `node src/cli.js start open --json > report.json` in the same release. Research three pitches and choose a fourth story. Cite sources and passage locators. Return the four memos and stop before review.
+> Use the [agent skill](skills/agent-detective/SKILL.md) or run `node src/cli.js start open --json > report.json` in the same release. Research three pitches and choose a fourth story. Cite sources and passage locators. Return the four memos and stop before review.
 
 The writer fills `agent` and four free-text `memo` fields. Keep the order and IDs. The fourth story is yours to choose. A defensible decision to hold a story can earn full credit. Save the first submission unchanged.
 
