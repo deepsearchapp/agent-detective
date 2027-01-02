@@ -74,6 +74,12 @@ test('card escapes untrusted agent labels', async () => {
   assert.doesNotMatch(card(r), /<image/)
 })
 
+test('every text on the card names a font for macOS, Windows and Linux', async () => {
+  const fonts = [...card(await grade(fixture(), read)).matchAll(/font-family="([^"]*)"/g)].map(([, names]) => names)
+  assert.ok(fonts.length >= 4)
+  for (const names of fonts) assert.match(names, /^(?:Menlo, Consolas|Helvetica Neue, Arial), .*(?:DejaVu|Liberation) Sans/)
+})
+
 function run(args, input) {
   return spawnSync(process.execPath, ['src/cli.js', ...args], { encoding: 'utf8', input })
 }
