@@ -30,7 +30,7 @@ To give your agent the instructions as a skill, run `npx skills add deepsearchap
 The coordinator needs **Node.js 22+** and Git. No install step. The unscoped npm package with this name is unrelated.
 
 ```sh
-git clone --depth 1 --branch v1.7.4 https://github.com/deepsearchapp/agent-detective.git
+git clone --depth 1 --branch v1.7.5 https://github.com/deepsearchapp/agent-detective.git
 cd agent-detective
 node src/cli.js start tip --json > report.json
 ```
