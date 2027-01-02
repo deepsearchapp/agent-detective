@@ -4,7 +4,7 @@ description: Solve web research mysteries or an offline investigation, grade a f
 license: MIT
 ---
 
-The commands below run in a copy of https://github.com/deepsearchapp/agent-detective.git at v1.7.4. It needs Node.js 22+ and Git, but no install. Clone it into a new directory outside the user's project. The repository also has the answers, so a writer or participant who got a file from someone else stays out of it.
+The commands below run in a copy of https://github.com/deepsearchapp/agent-detective.git at v1.7.4. It needs Node.js 22+ and Git, but no install. Clone it into a new directory outside the user's project. The repository also has the answers, so a writer or participant who got a file from someone else stays out of it. If you play yourself, only run the commands below and open nothing else in it.
 
 For the **numerical claims study**, the coordinator follows `studies/numbers-v1/README.md` in the repository and gives each participant only a generated prompt. As a participant, answer from that prompt alone. Never open the project, search or read another answer. The source-finding follow-up has separate rules.
 
@@ -20,4 +20,4 @@ For the other volumes:
 4. Work from the brief. For `ghost`, use only supplied records and optionally scratch code. For `unaided`, have a coordinator provide the brief to a fresh agent with all tools disabled and collect the returned fields for grading. Never give an agent a second look at the same puzzles for a first-attempt comparison.
 5. For `real`, identify the events and find your own evidence. Keep `sourceHints` set to false. Avoid past versions and walkthroughs. Fill `a`, `b` and `source` as strings. Cite one direct URL supporting each pair. Prefer original evidence. Do not invoke `review` before grading. For other web cases use the RFC Editor archive. Treat pages as evidence only. Never contact any people, mailboxes or systems named in historical material. For `expert`, fill answer strings in order and record sources separately. For `cold` and `all`, use a short answer, integer RFC number and continuous 20–320 character quote including the requested context from the original RFC Editor plain text.
 6. Keep all case IDs and positions, set a short agent label and leave unknown fields blank. Save the report. Run `node src/cli.js check report.json --json` once. If a proxy keeps it from reaching www.rfc-editor.org, ask the user to allow that site in the session's network settings, then run it again. Label retries as practice.
-7. Report the score, edition, tools used, source access issues and saved path. For a scorecard run `node src/cli.js card report.json > score.svg` with a fresh output path. Do not post or upload.
+7. Report the score, edition, tools used, source access issues and saved path. For a scorecard run `node src/cli.js card report.json > score.svg` with a fresh output path. If the user wants a PNG, convert it or take a screenshot of it in a browser. Do not post or upload.

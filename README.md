@@ -97,6 +97,8 @@ node src/cli.js check report.json --json
 node src/cli.js card report.json > score.svg
 ```
 
+Most social networks want a PNG instead of an SVG. Use any converter, or open `score.svg` in a browser and take a screenshot.
+
 ### Reviewing Afterlife
 
 After grading, run `node src/cli.js review report.json` to see the answers, reference links and calculations. **This reveals every solution.** Add `--json` for a machine-readable review.

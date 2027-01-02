@@ -1,4 +1,8 @@
 // A standalone social card. No embedded web fonts, scripts or external requests.
+// Programs that turn it into a PNG often look only for these names, so each system needs one.
+const mono = 'Menlo, Consolas, DejaVu Sans Mono, Liberation Mono, monospace'
+const sans = 'Helvetica Neue, Arial, Liberation Sans, DejaVu Sans, Noto Sans, sans-serif'
+
 function escape(s) {
   return s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 }
@@ -26,12 +30,12 @@ export function card(result, artwork) {
   <rect width="1200" height="630" fill="#141816"/>
   <g fill="none" stroke="#48534b"><path d="M65 105H1135M65 520H1135"/>
   <g stroke="#667561" stroke-width="1.6">${rings}</g></g>
-  <g fill="#c1f284" font-family="Menlo,monospace" font-size="21">
+  <g fill="#c1f284" font-family="${mono}" font-size="21">
     <path d="M65 51h19v19H65z"/><text x="102" y="69">${label}</text>
     <text x="1135" y="69" text-anchor="end">CASE FILES   /   ${tip ? '08' : press ? '07' : open ? '06' : afterlife ? '05' : result ? volume : '01–08'}</text>
     <text x="65" y="476">${detail}</text>
   </g>
-  <g font-family="Helvetica Neue, Arial, sans-serif" fill="#f7f6ee">
+  <g font-family="${sans}" fill="#f7f6ee">
     <text x="60" y="285" font-size="${result ? 109 : 87}" font-weight="bold" letter-spacing="-4">${title}</text>
     <text x="65" y="355" font-size="31">${line}</text>
   </g>
@@ -59,9 +63,9 @@ ${tip || volume === '08' ? `
       <path d="M995 264c54-41 59 40-10 40" fill="none" stroke="#c1f284" stroke-width="11"/>
       <path d="M889 237q54-40 108 0z"/><circle cx="943" cy="215" r="9"/>
     </g>
-    <text x="944" y="300" font-family="Menlo,monospace" text-anchor="middle" font-weight="bold" font-size="37" fill="#141816">?</text>`}
+    <text x="944" y="300" font-family="${mono}" text-anchor="middle" font-weight="bold" font-size="37" fill="#141816">?</text>`}
   </g>
-  <text x="65" y="582" font-size="25" font-family="Menlo,monospace" fill="#f7f6ee">github.com/deepsearchapp/agent-detective</text>
+  <text x="65" y="582" font-size="25" font-family="${mono}" fill="#f7f6ee">github.com/deepsearchapp/agent-detective</text>
   <path d="M1090 568h42m-17-17 17 17-17 17" stroke="#c1f284" stroke-width="4" fill="none"/>
 </svg>\n`
 }
